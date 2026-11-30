@@ -1,6 +1,6 @@
 # Current state — OpenPVA `v2.1.0` (Track B, Round B1 ready)
 
-Updated: 27 November 2026, Australia/Hobart. **Stage B4 Hardening & Harvest (`38d6757` by Codex `gpt-6.2-astra`) passed all independent adviser checks from a clean `git archive HEAD` (`2,447 PASS` in `43 s`, `0E/0W/1N` as-CRAN with HTML vignette, Woodhen `16.12 s / 1,210 MiB`, all 10 live B3 blockers verified fixed, 4,200 LOC pure base R — no Distillation pass needed). Stage B5 read-only diff audit workspace (`~/claude/openpva-2.1-audit`) is staged for Claude (`Fable`).**
+Updated: 27 November 2026, Australia/Hobart. **Stage B5 final diff audit by Claude (`Fable 5.2`) returned `Verdict: GO` with zero blockers (1,500/1,500 brute-force mean-kinship optima matched, 12/12 non-dyadic store comparisons identical, Rd/NAMESPACE/R 4.1.0 clean). Ready for Barry's call on landing PR #3 + `v2.1.0` Zenodo/CRAN release now vs. holding for `v2.2.0`.**
 
 - **Track:** B — Project rebase & milestone completion (second cycle, starting clean from `OpenPVA 2.0.1`)
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientists)
@@ -59,10 +59,12 @@ Updated: 27 November 2026, Australia/Hobart. **Stage B4 Hardening & Harvest (`38
   - Real R 4.1.0 CRAN check & PSOCK floor verified by builder (`2,447 PASS`, 0 err / 0 warn, vignette rebuilt).
 - **Distillation gate (`95cf759`):** Skipped — net growth over Claude's backbone is only `+262` LOC across all 8 fixes/harvests with zero accidental complexity bloat.
 
-## Stage B5 — Brief Final Diff Audit (staged 27 Nov 2026)
+## Stage B5 — Brief Final Diff Audit (complete & verified 27 Nov 2026)
 
-- **Audit workspace:** `~/claude/openpva-2.1-audit` (clean remote-free clone at `38d6757`, with read-only `output/B4-diff-cf0e65b-38d6757.patch`, `output/B4-hardening-report.md`, and `output/ASSIGNMENT-B5-AUDIT.md`).
+- **Audit workspace & report:** `~/claude/openpva-2.1-audit/output/B5-audit.md` (archived at `work/frozen-B5/claude-B5-audit.md`, 1,012 words; clean `git status`).
+- **Verdict:** **`GO`** — zero blockers across 10 `< 5 s` live reproducers (1,500/1,500 brute-force two-stage mean-kinship optima matched, 12/12 non-dyadic dense/traced/switched store comparisons identical, Box–Muller & disjoint ensemble substreams verified, `n_alive == 0` guard + shuffled/240k-row accounting verified, `par("usr")` & 1-page `par(mfrow)` verified, Rd/NAMESPACE/R 4.1.0 clean).
+- **Pre-landing micro-polishes from B5 (non-blocking, ~15 lines):** (1) relax singular correlation reconstruction tolerance in `R/processes_environment.R:46, 73` back to `1e-8`; (2) fix `dots$col` partial match to `dots[["col"]]` in `R/plot.R:51`; (3) add 1-sentence doc notes on 8-ulp half-grid snap and identical-RNG-position `pva_state(n_loci = )`; (4) ensure `_R_CHECK_SYSTEM_CLOCK_=0` on R 4.1.0 CI; plus permanent `AGENTS.md` and `2.1.0` AI provenance in `NEWS.md`.
 
 ## Next action
 
-Launch a fresh **Claude (`Fable`)** session on `~/claude/openpva-2.1-audit` for the read-only B5 `GO / FIX-FIRST` diff audit (`output/B5-audit.md`). Once it returns `GO`, open history-preserving PR #3 on `BWBrook/OpenPVA` for live 4-job GitHub Actions CI, merge, tag `v2.1.0` + Zenodo DOI, and prep CRAN submission.
+Await Barry's approval to: (1) fold the tiny B5 micro-polishes into history-preserving PR #3 on `BWBrook/OpenPVA` and verify live 4-job GitHub Actions CI, (2) merge, mint `v2.1.0` Zenodo DOI (new version under Concept DOI `10.5281/zenodo.24521838`), prep `OpenPVA_2.1.0.tar.gz` + `cran-comments.md` for first CRAN submission, and (3) archive & clean the `openpva-2.1` temporary clones via `scripts/archive-pilot-clones.sh`.
