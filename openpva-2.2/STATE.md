@@ -1,32 +1,30 @@
-# Current state — OpenPVA `v2.2.0` (`GAPPS++` Audit, Track B — Round B1 ready)
+# Current state — OpenPVA `v2.2.0` (`GAPPS++` Audit, Track B — B1 complete, awaiting Charter call)
 
-Updated: 30 November 2026, Australia/Hobart. **Curated baseline (`023dcf3`) exported from released `OpenPVA v2.1.0` (`3752425`), primary GAPPS II 1.3 fossil evidence mined and staged read-only across all three isolated scientist workspaces, and Stage B1 (`GAPPS → OpenPVA 2.1.0 → GAPPS++` audit) ready for parallel Codex, Claude, and Gemini launch while CRAN reviews `v2.1.0`.**
+Updated: 30 November 2026, Australia/Hobart. **All three independent B1 `GAPPS++` audits (Codex `gpt-6.2-astra`, Claude `claude-opus-5-5`, Gemini `Gemini 4 Carbon High`) completed cleanly, frozen with SHA-256 hashes, and verified against `OpenPVA 2.1.1` source code. Ready for Barry's `v2.2.0` scope decision before locking the Charter and rebasing B2 workspaces onto `v2.1.1` (`444baf8`) when Fable quota resets.**
 
-- **Track:** B — Project rebase & milestone completion (cycle 3, starting clean from released `OpenPVA v2.1.0`)
+- **Track:** B — Project rebase & milestone completion (cycle 3)
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientists)
-- **Source repository:** `BWBrook/OpenPVA` (`v2.1.0` @ `3752425ae9f678d8978ca428514046a8b3e18cc9`, Zenodo `10.5281/zenodo.24667167`, CRAN `pkg_id=364660` uploaded & awaiting maintainer email confirmation)
-- **Curated single-commit baseline:** `023dcf335afa8ce15a74a01aa290955fca99d4d2` (`023dcf3`, 83 manifest files, 1 commit, remote-free)
+- **Source repository:** `BWBrook/OpenPVA` (`v2.1.0` @ `3752425` used for B1; **`v2.1.1` @ `444baf8`** with `r-devel` fix & 5/5 CI submitted to CRAN `pkg_id=364669` — B2 baseline will export from `v2.1.1` or post-CRAN `main`)
+- **B1 curated baseline:** `023dcf335afa8ce15a74a01aa290955fca99d4d2` (`023dcf3`, 83 manifest files, 1 commit, remote-free)
 - **Project brief:** [brief.md](brief.md)
 
-## Fossil GAPPS II 1.3 Primary Evidence Mined (30 Nov 2026)
+## Stage B1 — Independent `GAPPS++` Audits (complete & frozen 30 Nov 2026)
 
-Extracted directly from Barry W. Brook's local 1986–2000 GAPPS archive (`gappsii.exe` Dec 1993, GAPPS II 1.2 language syntax file, standalone `.DBF` templates, and `Gapps.zip` holding 20 `.IN` scripts and 234 `.DBF` tables from Brook et al. 2000, *Nature*). Proprietary `.exe` binaries were **not** copied into workspaces or Git repos; only the factual synthesis (`GAPPS-II-1.3-FOSSIL-SYNTHESIS.md`), clean LF `.IN` scripts, and programmatic DBF schema JSON were hardlinked read-only into each workspace's gitignored `resources/`.
-
-### Key new primary discoveries (superseding conservative placeholders in `docs/gapps_heritage.md`)
-- **Exact identity:** `G.A.P.P.S. II : Generalized Animal Spatial Population Projection System`, Version 1.3 (Dec 1993), 16-bit MS-DOS Borland C++ executable (`148,674` bytes); conceived by Dr. Lee Metzgar & Richard Harris (Univ. of Montana), original code by Collin D. Bevins, spatial modelling modifications by **Randall Downer, Applied Biomathematics** (Setauket, NY).
-- **Complete 27-command dispatch table:** `AGE`, `ALLELES`, `BEGIN`, `BIRTH`, `BREED`, `CENSUS`, `CONTRACEPT`, `DUMP`, `END`, `GENETICS`, `GROUP`, `HUNT`, `IMMIGRATE`, `INBREED`, `LITTER`, `MATE`, `MOVE`, `PACK`, `PURGE`, `READ`, `RESEED`, `SET`, `SETUP`, `SUMMARY`, `SURVIVE`, `WEAN`, `WRITE`.
-- **34-column `POPUL` individual schema & 4 DBF table families:** Explicit `STATUS` state machine (`AVAIL`/`BRED`/`MATED`/`LITTER`/`MOTHER`), `PARENTS` + `OFFSPRING` + `CHILD01..CHILD12` mother–offspring links, `POSA` (`PARENTS × OFFSPRING × SEX × AGE`) rate conditioning on `SURVIVE` and `HUNT`, persistent tags (`TAG1`, `TAG2` + mate cache `MTAG1`, `MTAG2`), single diploid locus (`ALLELE1`, `ALLELE2` + `MALLELE1`, `MALLELE2`) with decoupled genetic RNG (`BIRTH(SEED)`), `DEPRESS` supported on `BREED`, `MATE`, and `SURVIVE`, spatial/social fields (`XPOS`, `YPOS`, `GROUP`, `GRIDMAP`), universal `START`/`STEP`/`STOP`/`SWITCH` scheduling, weighted-CDF count targets (`HUNT`, `CONTRACEPT`, `GROUP`, `MOVE`), and per-individual `CASES`/`AGESEX` diagnostics.
-- **20 Brook et al. (2000) `.IN` scripts:** Document real-world use of cohort-specific theta-logistic/linear density dependence (`CENSUS(AGES(...) SEXES(FEMALES))`), stochastic `K` and stochastic sex ratios, shared environmental deviates across up to 32 age×sex survival classes, proportional `HUNT`-based ceiling truncation, branchless `URAND`/`CEIL`/`MAX` catastrophe synthesis (necessitated by no `IF()`), and the fixed 16-bit animal-slot ceiling (`All %6d animal slots are full !!`) behind the brook-trout omission.
-
-## Stage B1 — Independent `GAPPS++` Capability Audit & `v2.2.0` Conception (staged 30 Nov 2026)
-
-| Family | Workspace | Baseline | Assignment | Target output | Status |
+| Family | Model | Words | Git hygiene | Recommended `v2.2.0` focus | Key unique catches (adviser-verified) |
 |---|---|---|---|---|---|
-| **OpenAI (Codex)** | `~/codex/openpva-2.2` | `023dcf3` | `output/ASSIGNMENT-B1.md` (`662` w) | `output/B1-gapps-audit.md` (`<= 2,500` w) | **Ready to launch** |
-| **Anthropic (Claude)** | `~/claude/openpva-2.2` | `023dcf3` | `output/ASSIGNMENT-B1.md` (`662` w) | `output/B1-gapps-audit.md` (`<= 2,500` w) | **Ready to launch** |
-| **Google (Gemini)** | `~/gemini/openpva-2.2` | `023dcf3` | `output/ASSIGNMENT-B1.md` (`662` w) | `output/B1-gapps-audit.md` (`<= 2,500` w) | **Ready to launch** |
+| **OpenAI (Codex)** | `gpt-6.2-astra` | 2,465 | Clean (`0` dirty, `1` commit) | **Survey-triggered adaptive management (MSE)** (`survey_process` on substream 5 + `survey_quota`) | Contract drift in `R/process.R:425` (fast mode skips `.validate_transition` count checks despite contract promise) and `lifecycle_process_contract.md:157-160` (substream 3 vs code substream 4); `G_r1_rd2.in` ages before `BIRTH`; `G_r1_rd1.in` has 33 survival symbols; crisp openMSE-style closed-loop survey design with exact binomial-mixture & zero-perturbation oracles. |
+| **Anthropic (Claude)** | `claude-opus-5-5` (max reasoning; Fable quota returns for B2+) | 2,464 | Clean (`0` dirty, `1` commit) | **Targeted management, polygynous mating & cross-interval sire retention** (`weights` selector, `assign_process`, `mating_process`, `pva_state(mate_field = )`) | `steps` archived from CRAN (15 Jan 2026) and SLiM 5.2 broke seed reproducibility; Brook 2000 `SL` clamped-normal EV porting trap (`G_r1_rd2.in` `m15surv` exits `[0,1]` in 26% of years); `G_R1_CH.IN` activates `DEPRESS` with `INBREED()` commented out; `newborn_fields` gets `NA` father rows for departed sires; `R/ancestry.R:74-80` unbatched per-dam loop + `G_R1_SW.IN` sits at `max_dense_kinship = 2000`; EMA in `summarise_pva()`. |
+| **Google (Gemini)** | `Gemini 4 Carbon High` | 2,441 | Clean (`0` dirty, `1` commit) | **Structured life histories, weighted quotas & rate/matrix foundations** (`state_rate`, `transition/wean/fertility_control`, weighted removals, `mating_process`, `qbeta_norm`, `life_table_metrics`, `.ancestry_pairs` fix) | `shift_logit()` mean bias ($\mathbb{E}[\text{plogis}(\text{qlogis}(0.90) + 0.8 Z)] = 0.865 \neq 0.90$) solved by mean-preserving Gaussian-copula Beta `qbeta_norm()`; `grizzly/model.R:69` misclassifies `mother_id = NA` juveniles as orphans; Woodhen Scenario 3 captive releases forced to unrelated founders; `R/ancestry.R:74-80` bypassing `.graph_block()` (L97); analytical `life_table_metrics()` ($\lambda_1, R_0, T$, stable age) feeding `inbreeding_proxy_process()`. |
+
+### Adviser cross-verification & adjudication (30 Nov 2026)
+
+Directly verified in `OpenPVA 2.1.1` source (`R/ancestry.R:58-120`, `R/processes_management.R:12-105`, `R/process.R:411-506`, `R/scenario.R:285`, `docs/design/lifecycle_process_contract.md:157-160`):
+- **All three independently converge on the same core structural picture:**
+  1. GAPPS II 1.3 demographic parity is ~90–95% complete; permanently reject DOS/DBF/parser relics, YAML DSL, GUI, and unbenchmarked compiled code.
+  2. **Three real technical gaps remain:** (a) unweighted `.pick_rows()` / missing weighted without-replacement count selector + generic individual treatment/state assignment; (b) cross-interval paternity with genetics on (the sole strictly unrealisable pattern under `R/process.R:498-503`) + standalone polygynous `mating_process()`; (c) in-run stochastic surveys polluting demographic RNG (needs isolated L'Ecuyer substream 5).
+  3. **Verified maintenance/ergonomic wins:** `.ancestry_pairs()` → `.graph_block()` batching (`R/ancestry.R:74-80`), callable `offspring_sex_bernoulli()` / `litter_categorical()`, `qbeta_norm()`, `life_table_metrics()`, EMA in `summarise_pva()`, contract doc sync (substream 4 & fast-mode wording), and updating `docs/gapps_heritage.md` + `vignettes/rosetta.Rmd` with verified GAPPS II 1.3 fossil facts.
+- **Recommended `v2.2.0` Charter direction (pending Barry's call):** Focused two-pillar release (~450–550 net LOC, ~7–8 exports, zero external deps) pairing **Pillar 1 (Claude's lean GAPPS parity + contract completion:** weighted selector, unified `assign_process()`, polygynous `mating_process()`, cross-interval sire retention) + **Pillar 2 (Codex's `GAPPS++` flagship:** substream-5 `survey_process()` + `survey_quota()` closed-loop MSE) + **Pillar 3 (surgical polish:** callable litter/sex helpers, `qbeta_norm()`, `life_table_metrics()`, EMA, `.ancestry_pairs()` batching, doc/fossil corrections) — while deferring purging/empirical alleles, ABC/Sobol calibration, and `terra`/`sf` spatial bridges cleanly to `v2.3+` / companions.
 
 ## Next action
 
-1. Barry confirms the CRAN `v2.1.0` email sent to `barry.brook@utas.edu.au` (`pkg_id=364660`).
-2. Launch independent read-only B1 sessions for Codex, Claude, and Gemini in their isolated `openpva-2.2` workspaces; report back when all three have written `output/B1-gapps-audit.md` so the adviser can synthesise and propose the `v2.2.0` Charter.
+Await Barry's gut-check on the `v2.2.0` Charter scope (focused combined Pillars 1–3 vs. a single narrower slice) and CRAN `2.1.1` outcome, then lock `projects/openpva-2.2/charter.md` and rebase the B2 workspaces onto `v2.1.1` (`444baf8`) once Claude Fable quota returns.
