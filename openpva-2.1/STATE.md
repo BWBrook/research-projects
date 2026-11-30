@@ -23,7 +23,7 @@ Updated: 30 November 2026, Australia/Hobart. **Track B cycle 2 is complete. `Ope
   - `macos-latest / R release` (`1m52s`): **PASS**.
   - `windows-latest / R release` (`1m41s`): **PASS** (after fixing PSOCK test fixture namespace serialization in `tests/testthat/helper-fixtures.R`).
 - **Final tagged tarball check (local Ubuntu 26.04.1 / R 4.6.2):** `R CMD build` + `R CMD check --as-cran` on tagged `v2.1.0` (`3752425`) passed with `0 errors, 0 warnings`, `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 2448 ]`, PDF manual (`217 KB`) `OK`, vignette rebuild `OK`.
-- **CRAN submission handoff:** Exact verified `OpenPVA_2.1.0.tar.gz` and `cran-comments.md` staged in gitignored `output/cran/` of the `OpenPVA` repo for Barry's manual CRAN web-form submission (email confirmation to `barry.brook@utas.edu.au`).
+- **CRAN submission handoff:** `OpenPVA_2.1.0.tar.gz` and `cran-comments.md` staged in gitignored `output/cran/` and uploaded/submitted via CRAN's submission form (`pkg_id=364660`, Step 2 completed 30 Nov 2026); awaiting Barry's one-click confirmation email sent to `barry.brook@utas.edu.au`.
 - **Pilot archive & workspace cleanup:** All 5 temporary clones (`codex-B1-B3`, `claude-B1-B3`, `gemini-B1-B3`, `codex-B4-hardening`, `claude-B5-audit`) plus 104 adviser Markdown records (including `v2.0.1` records and frozen B1/B2/B3/B5 snapshots) archived and `unzip -tq` verified into gitignored `work/openpva-2.1-pilot-archive-2026-11-30.zip` (`3.5 MB`); all 5 temporary clones and staging directories removed.
 
 ## Pre-cycle `v2.0.1` Maintenance Summary (locked on `main` @ `55b40df`)
