@@ -1,13 +1,30 @@
-# Current state — OpenPVA `v2.1.0` (Track B, Round B1 ready)
+# Current state — OpenPVA `v2.1.0` (Track B — COMPLETE & RELEASED)
 
-Updated: 27 November 2026, Australia/Hobart. **Stage B5 final diff audit by Claude (`Fable 5.2`) returned `Verdict: GO` with zero blockers (1,500/1,500 brute-force mean-kinship optima matched, 12/12 non-dyadic store comparisons identical, Rd/NAMESPACE/R 4.1.0 clean). Ready for Barry's call on landing PR #3 + `v2.1.0` Zenodo/CRAN release now vs. holding for `v2.2.0`.**
+Updated: 30 November 2026, Australia/Hobart. **Track B cycle 2 is complete. `OpenPVA v2.1.0` passed 4/4 live GitHub Actions CI (including strict 1-NOTE Linux release check with PDF manual, HTML/Tidy/V8, and Pandoc Markdown validation, plus real R 4.1.0 + PSOCK floor), merged via PR #3 onto `BWBrook/OpenPVA` `main`, tagged and published on GitHub Release `v2.1.0` and Zenodo (`10.5281/zenodo.24667167`), and staged with a verified CRAN tarball and `cran-comments.md` ready for Barry's CRAN web-form submission. All five temporary pilot clones have been archived into a single 3.5 MB zip and deleted.**
 
 - **Track:** B — Project rebase & milestone completion (second cycle, starting clean from `OpenPVA 2.0.1`)
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientists)
-- **Source repository:** `BWBrook/OpenPVA` (public GitHub, MIT license; `v2.0.0` Zenodo DOI: `10.5281/zenodo.24521839`)
-- **Locked `v2.0.1` source baseline:** commit `55b40df2a5d68a4dfdd6e9708027c82d5430d2de` (`55b40df`, merged via [PR #2](https://github.com/BWBrook/OpenPVA/pull/2), CI [Run 45745322414](https://github.com/BWBrook/OpenPVA/actions/runs/45745322414) 4/4 PASS, `926 PASS`, `0 err / 0 warn / 1 NOTE`)
+- **Source repository:** `BWBrook/OpenPVA` (public GitHub, MIT license)
+- **Locked `v2.0.1` source baseline:** commit `55b40df2a5d68a4dfdd6e9708027c82d5430d2de` (`55b40df`, [PR #2](https://github.com/BWBrook/OpenPVA/pull/2), CI [Run 45745322414](https://github.com/BWBrook/OpenPVA/actions/runs/45745322414) 4/4 PASS)
 - **Curated single-commit baseline:** commit `802592803c065226073d969e420adcc0190e3413` (`8025928`, 71 manifest files)
-- **Project scope:** [brief.md](brief.md)
+- **Project scope & charter:** [brief.md](brief.md), [charter.md](charter.md)
+
+## Release `v2.1.0` Record (30 Nov 2026)
+
+- **Pull Request:** [BWBrook/OpenPVA#3](https://github.com/BWBrook/OpenPVA/pull/3) merged as `3bf1880`; `CITATION.cff` updated & tagged as **`v2.1.0`** at **`3752425ae9f678d8978ca428514046a8b3e18cc9`** (`3752425`).
+- **GitHub Release:** https://github.com/BWBrook/OpenPVA/releases/tag/v2.1.0 (`OpenPVA_2.1.0.tar.gz` attached, `226,769` bytes, SHA-256 `bffab4d0d7091120ea17a726f33b7b7a6ef36d68092f8d889976dd9f2a20a7aa`).
+- **Zenodo Archive (new version of OpenPVA):**
+  - **Version `2.1.0` DOI:** `10.5281/zenodo.24667167` (https://zenodo.org/records/24667167, Deposit `24667167`, `state: done`, published `2026-11-30`)
+  - **Concept DOI (all versions):** `10.5281/zenodo.24521838`
+  - **Files:** `OpenPVA_2.1.0.tar.gz` (`226,769` bytes, MD5 `9b5bfec6f19c1ddc0f1f74a2d74daffc`) and `OpenPVA-v2.1.0.zip` (`207,650` bytes, MD5 `43c0855a427848f6d74bd71701bbb481`).
+- **Live 4/4 GitHub Actions CI ([Run 46332332151](https://github.com/BWBrook/OpenPVA/actions/runs/46332332151), commit `4de47bd`):**
+  - `ubuntu-24.04 / R release` (`4m06s`): **PASS** — `Status: 1 NOTE` (`New submission` only), PDF manual `OK`, HTML manual (`tidy` + `V8`) `OK`, top-level `README.md`/`NEWS.md` (`pandoc`) `OK`, `rosetta.html` vignette rebuild `OK`, `2,448` passing assertions.
+  - `ubuntu-24.04 / R 4.1.0` (`3m40s`): **PASS** — minimum R 4.1.0 floor, `rosetta.html` vignette rebuild `OK`, clean PSOCK worker floor (`scripts/check_r_floor.R`) `OK`.
+  - `macos-latest / R release` (`1m52s`): **PASS**.
+  - `windows-latest / R release` (`1m41s`): **PASS** (after fixing PSOCK test fixture namespace serialization in `tests/testthat/helper-fixtures.R`).
+- **Final tagged tarball check (local Ubuntu 26.04.1 / R 4.6.2):** `R CMD build` + `R CMD check --as-cran` on tagged `v2.1.0` (`3752425`) passed with `0 errors, 0 warnings`, `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 2448 ]`, PDF manual (`217 KB`) `OK`, vignette rebuild `OK`.
+- **CRAN submission handoff:** Exact verified `OpenPVA_2.1.0.tar.gz` and `cran-comments.md` staged in gitignored `output/cran/` of the `OpenPVA` repo for Barry's manual CRAN web-form submission (email confirmation to `barry.brook@utas.edu.au`).
+- **Pilot archive & workspace cleanup:** All 5 temporary clones (`codex-B1-B3`, `claude-B1-B3`, `gemini-B1-B3`, `codex-B4-hardening`, `claude-B5-audit`) plus 104 adviser Markdown records (including `v2.0.1` records and frozen B1/B2/B3/B5 snapshots) archived and `unzip -tq` verified into gitignored `work/openpva-2.1-pilot-archive-2026-11-30.zip` (`3.5 MB`); all 5 temporary clones and staging directories removed.
 
 ## Pre-cycle `v2.0.1` Maintenance Summary (locked on `main` @ `55b40df`)
 
@@ -16,11 +33,11 @@ Updated: 27 November 2026, Australia/Hobart. **Stage B5 final diff audit by Clau
 
 ## Stage B1 — Independent Design & API Conception (`v2.1.0`, complete 26 Nov 2026)
 
-| Family | Model | Workspace | B1 status & frozen copy |
-|---|---|---|---|
-| **OpenAI (Codex)** | `gpt-6.2-astra` | `~/codex/openpva-2.1` (`8025928`) | Complete & frozen (`1,595` w, clean git) |
-| **Anthropic (Claude)** | `Fable 5.2` | `~/claude/openpva-2.1` (`8025928`) | Complete & frozen (`1,745` w, clean git) |
-| **Google (Gemini)** | `Gemini 4 Carbon (High)` | `~/gemini/openpva-2.1` (`8025928`) | Complete & frozen (`1,677` w, clean git) |
+| Family | Model | B1 status & frozen copy |
+|---|---|---|
+| **OpenAI (Codex)** | `gpt-6.2-astra` | Complete & archived (`1,595` w, clean git) |
+| **Anthropic (Claude)** | `Fable 5.2` | Complete & archived (`1,745` w, clean git) |
+| **Google (Gemini)** | `Gemini 4 Carbon (High)` | Complete & archived (`1,677` w, clean git) |
 
 ### Key B1 synthesis (independent catches across all three)
 - **All three caught:** `DESCRIPTION` maintainer email (`users.noreply.github.com`) is CRAN-ineligible; `run_pva_ensemble()` returns a bare `data.frame` (needs `c("pva_ensemble", "data.frame")`); CI skips vignette builds (`--no-build-vignettes`); exact `FGE = 1 / (2 * mean_kinship)` belongs directly in `summarise_pedigree()`; AR(1) state must live in `state$globals` (never closures) with pivoted Cholesky for $\rho = 1$ and R-level accumulation to avoid BLAS drift; kinship tie-breaking must round to `1e-12` for dense/traced parity.
@@ -28,7 +45,6 @@ Updated: 27 November 2026, Australia/Hobart. **Stage B5 final diff audit by Clau
 
 ## Stage B2 — Independent Autonomous Execution (`v2.1.0`, verified 27 Nov 2026)
 
-- **Active Charter:** [charter.md](charter.md)
 - **Baseline `v2.0.1` (`8025928`) quiet-host Woodhen gate:** `13.49 / 16.20 s` wall, `1,200–1,205 MiB` tree RSS (`119.4`, reconciled `TRUE`).
 
 | Family | Model | B2 commit | LOC / exports | Build (vignette) & CRAN check | Woodhen `strict` gate | Large pedigree |
@@ -41,30 +57,32 @@ Updated: 27 November 2026, Australia/Hobart. **Stage B5 final diff audit by Clau
 
 | Reviewer | Model | Critique words | Recommended backbone | Key unique catches |
 |---|---|---|---|---|
-| **Codex** | `gpt-6.2-astra` | 1,882 w (frozen) | **`candidate-claude`** | Storage-threshold mating flip on $2^{-30}$ midpoint; pre-built ensemble builder substream collision; Box–Muller cached normal deviate wiped by `RNGkind()`; patch-named `sd` reversed in `env_ar1()`; male initial mother (`pedigree = FALSE`); parented introduction inheriting native alleles; corrupted allele bypass at strict entry; exact 49-founder FGE; negative-newborn / discontinuous accounting |
-| **Claude** | `Fable 5.2` | 1,866 w (frozen) | **`candidate-claude`** | Codex `par(mfrow)` 2-page PDF ejection & deterministic lowest-ID sire skew; Gemini pre-built replicate genotype cloning & double-call AR(1) lag leak; self-audit flagging `par("usr")` reset, missing `mean_kinship` priority, `n_observed` vs `n_extant`, weakened 4,000-rep oracle, and `env_trend()` bare vector ambiguity |
-| **Gemini** | `Gemini 4 Carbon High` | 1,723 w (frozen) | **`candidate-claude`** | Gemini `done[0L]` half-founder crash/recycling & `final_mean_mcse` zero-width bug; Codex unvalidated `state$markers` & unseeded `key = 1L`; clean harvest blueprint (`by = NULL`, `spatial_correlation()`, `add = TRUE`, `print.pva_ensemble()`, `kinship_matrix(against = )`) |
-
-- **Adviser live reproduction (27 Nov 2026):** Independently reproduced all blockers live on `candidate-claude` (`limit=2000 -> TRUE` vs `limit=1/4 -> FALSE`; `rep1_init_vs_newborn_identical = TRUE` across 32 loci; Box–Muller `2.529971` vs `1.634121` AND verified direct `.Random.seed` swap without `RNGkind()` restores exact `2.529971`; `env[B]/env[A] = 0.3333` vs `3.0`; male initial mother accepted; `49.000000000000007` FGE; `n_alive = 7, he = NA` accepted; `par("usr")` reset to `0,1,0,1`; `allele = 99L` accepted; parented introduction inheriting native alleles).
+| **Codex** | `gpt-6.2-astra` | 1,882 w (archived) | **`candidate-claude`** | Storage-threshold mating flip on $2^{-30}$ midpoint; pre-built ensemble builder substream collision; Box–Muller cached normal deviate wiped by `RNGkind()`; patch-named `sd` reversed in `env_ar1()`; male initial mother (`pedigree = FALSE`); parented introduction inheriting native alleles; corrupted allele bypass at strict entry; exact 49-founder FGE; negative-newborn / discontinuous accounting |
+| **Claude** | `Fable 5.2` | 1,866 w (archived) | **`candidate-claude`** | Codex `par(mfrow)` 2-page PDF ejection & deterministic lowest-ID sire skew; Gemini pre-built replicate genotype cloning & double-call AR(1) lag leak; self-audit flagging `par("usr")` reset, missing `mean_kinship` priority, `n_observed` vs `n_extant`, weakened 4,000-rep oracle, and `env_trend()` bare vector ambiguity |
+| **Gemini** | `Gemini 4 Carbon High` | 1,723 w (archived) | **`candidate-claude`** | Gemini `done[0L]` half-founder crash/recycling & `final_mean_mcse` zero-width bug; Codex unvalidated `state$markers` & unseeded `key = 1L`; clean harvest blueprint (`by = NULL`, `spatial_correlation()`, `add = TRUE`, `print.pva_ensemble()`, `kinship_matrix(against = )`) |
 
 ## Stage B4 — Hardening & Targeted Harvest Sprint (complete & verified 27 Nov 2026)
 
-- **Integration workspace & commit:** `~/codex/openpva-2.1-rc`, commit `38d6757` (vs. B4 base `cf0e65b`; 37 files, `+1,107 / -343` lines; 4,200 LOC across 14 `R/` files [+262 net LOC], 54 exports + 7 S3 methods, clean `git status`, zero remotes, `gitleaks`: `0` leaks).
-- **Independently verified by adviser (clean `git archive HEAD`):**
-  - `R CMD build .` (with `litedown` HTML vignette `rosetta.html`, `224 KB`): **`10.06 s`**
-  - `R CMD check --as-cran --no-manual`: **`0 errors, 0 warnings, 1 NOTE`** (`New submission` only), **`2,447 PASS / 0 FAIL / 0 WARN / 0 SKIP`** (`43 s` wall, full 6,000-rep extinction oracle restored), vignette rebuild `OK`.
-  - Woodhen `strict` gate (`K = 30`, 1,000 × 40-yr, 8 fork): **`16.12 s` wall (`15.00 s` R), `1,209.8 MiB` tree RSS**, `119.4` (`108.0–123.6`), `reconciled = TRUE` (zero regression vs. `v2.0.1`).
-  - Large pedigree (`2500 / 5000 / 1998→2002`): **`12.85 s`**, oracle errors `0`, `0`, `4.34e-19`.
-  - **All 10 live B3 blocker reproducers re-run against `38d6757`:** **10/10 VERIFIED FIXED** (boundary mating parity across 2000/1/4, disjoint pre-built ensemble substreams, Box–Muller cached normal preserved, patch-named `sd` ratio `3.0`, male initial mother rejected, exact 49-founder FGE & living `NA` rejected, active `par("usr")`, out-of-range allele rejected, negative-newborn accounting flagged, parented marker introduction rejected).
-  - Real R 4.1.0 CRAN check & PSOCK floor verified by builder (`2,447 PASS`, 0 err / 0 warn, vignette rebuilt).
-- **Distillation gate (`95cf759`):** Skipped — net growth over Claude's backbone is only `+262` LOC across all 8 fixes/harvests with zero accidental complexity bloat.
+- **Builder:** OpenAI Codex (`gpt-6.2-astra`), commit `38d6757` (vs. B4 base `cf0e65b`; `+1,107 / -343` lines; `4,200` LOC across 14 `R/` files [`+262` net LOC], 54 exports + 7 S3 methods).
+- **Independent adviser verification:** `R CMD build .` `10.06 s` (`rosetta.html`, `224 KB`), `R CMD check --as-cran --no-manual` `0E/0W/1N` (`2,447 PASS`, `43 s`), Woodhen `strict` gate `16.12 s` wall / `1,209.8 MiB` RSS (`119.4`, `reconciled = TRUE`), large pedigree `12.85 s` (`0 / 0 / 4.34e-19`), and **10/10 live B3 blocker reproducers verified fixed**. Real R 4.1.0 check + PSOCK floor verified by builder (`2,447 PASS`).
+- **Distillation gate (`95cf759`):** Skipped — net growth over Claude's backbone was `+262` LOC across 8 fixes/harvests with zero accidental complexity bloat.
 
-## Stage B5 — Brief Final Diff Audit (complete & verified 27 Nov 2026)
+## Stage B5 — Brief Final Diff Audit & PR #3 Landing (27–30 Nov 2026)
 
-- **Audit workspace & report:** `~/claude/openpva-2.1-audit/output/B5-audit.md` (archived at `work/frozen-B5/claude-B5-audit.md`, 1,012 words; clean `git status`).
-- **Verdict:** **`GO`** — zero blockers across 10 `< 5 s` live reproducers (1,500/1,500 brute-force two-stage mean-kinship optima matched, 12/12 non-dyadic dense/traced/switched store comparisons identical, Box–Muller & disjoint ensemble substreams verified, `n_alive == 0` guard + shuffled/240k-row accounting verified, `par("usr")` & 1-page `par(mfrow)` verified, Rd/NAMESPACE/R 4.1.0 clean).
-- **Pre-landing micro-polishes from B5 (non-blocking, ~15 lines):** (1) relax singular correlation reconstruction tolerance in `R/processes_environment.R:46, 73` back to `1e-8`; (2) fix `dots$col` partial match to `dots[["col"]]` in `R/plot.R:51`; (3) add 1-sentence doc notes on 8-ulp half-grid snap and identical-RNG-position `pva_state(n_loci = )`; (4) ensure `_R_CHECK_SYSTEM_CLOCK_=0` on R 4.1.0 CI; plus permanent `AGENTS.md` and `2.1.0` AI provenance in `NEWS.md`.
+- **Auditor:** Anthropic Claude (`Fable 5.2`), `Verdict: GO` (`1,012` words, archived; zero blockers across 10 live reproducers: 1,500/1,500 brute-force two-stage mean-kinship optima matched, 12/12 non-dyadic dense/traced/switched store comparisons identical, Box–Muller & disjoint ensemble substreams verified, `n_alive == 0` guard + shuffled/240k-row accounting verified, `par("usr")` & 1-page `par(mfrow)` verified, Rd/NAMESPACE/R 4.1.0 clean).
+- **Pre-landing polishes applied onto PR #3 (`7521162`..`4de47bd`):**
+  1. `R/processes_environment.R`: relaxed `chol_tol` back to `max(1e-8, 8 * tol)` while guarding `abs(cor) > 1 + tol` so 12-digit rounded rank-deficient correlation matrices pass (`200/200`) while `1 + 1e-10` and indefinite matrices still reject (`+1` regression test → `2,448 PASS`).
+  2. `R/plot.R`: exact `dots[["col"]]` lookup instead of partial `dots$col`.
+  3. `scripts/rd_topics.R` + regenerated `man/*.Rd`: 1-sentence clarifications on the 8-ulp half-grid snap and identical-RNG-position `pva_state(n_loci = )`.
+  4. `tests/testthat/helper-fixtures.R`: self-contained `oracle_scenario()` and `cohort_scenario()` closures so Windows PSOCK workers inside `testthat::test_check()` don't lose helper bindings from `testthat:::test_env("OpenPVA")`.
+  5. `.github/workflows/ci-fast.yaml`: `_R_CHECK_SYSTEM_CLOCK_=0`, `libcurl4-openssl-dev` (for Linux `V8`), `pandoc` (for top-level `README.md`/`NEWS.md` check), and `timeout-minutes: 20`.
+
+## Post-pilot Retrospective (Track B, Cycle 2)
+
+- **What paid off most:** Cross-family B3 critique plus live adviser reproduction again found subtle, real correctness bugs that no single model caught alone (e.g., Box–Muller cached-normal wipe by `RNGkind()`, pre-built ensemble marker substream collision, half-grid dense/traced mating flip, reversed patch-named `env_ar1(sd = )`). Pairing Claude's clean architecture with Codex's adversarial B4 hardening and Claude's independent B5 diff audit (including brute-force optimality verification and 12-digit correlation fuzzing) produced zero blockers on first CI check of package code.
+- **What live CI caught that local Linux didn't:** Two genuine cross-platform/CRAN-environment catches: (1) Windows defaulting `backend = "auto"` to `"psock"` inside `testthat::test_check()` exposed `testthat:::test_env()` fake-namespace stripping of helper functions in `helper-fixtures.R`; (2) Ubuntu GitHub runner lacked `libcurl4-openssl-dev` (needed by `V8`) and `pandoc` (needed for top-level Markdown validation under strict 1-NOTE checking).
+- **Deferred items for future `v2.2.0` (if pursued):** Non-spatial/spatial multi-patch genetics (`F_ST` / migration-drift diagnostics), `env_trend()` explicit `dt`/`params` filtering, and any CRAN incoming reviewer feedback from the initial `2.1.0` submission.
 
 ## Next action
 
-Await Barry's approval to: (1) fold the tiny B5 micro-polishes into history-preserving PR #3 on `BWBrook/OpenPVA` and verify live 4-job GitHub Actions CI, (2) merge, mint `v2.1.0` Zenodo DOI (new version under Concept DOI `10.5281/zenodo.24521838`), prep `OpenPVA_2.1.0.tar.gz` + `cran-comments.md` for first CRAN submission, and (3) archive & clean the `openpva-2.1` temporary clones via `scripts/archive-pilot-clones.sh`.
+None required from the adviser. Ready for Barry to upload `output/cran/OpenPVA_2.1.0.tar.gz` and paste `output/cran/cran-comments.md` into the CRAN submission form (confirming email at `barry.brook@utas.edu.au`).
