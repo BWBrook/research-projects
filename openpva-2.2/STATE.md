@@ -1,6 +1,6 @@
-# Current state — OpenPVA `v2.2.0` (`GAPPS++` Core Release, Track B — Stage B4 ready)
+# Current state — OpenPVA `v2.2.0` (`GAPPS++` Core Release, Track B — Stage B5 ready)
 
-Updated: 1 December 2026, Australia/Hobart. **All three fresh-session B3 critiques completed cleanly, frozen with SHA-256 hashes, and every claimed blocker was live-reproduced by the adviser in R. Backbone adjudicated on direct execution evidence: `candidate-codex` (`3799799`) — exported to clean remote-free Stage B4 hardening workspace `~/codex/openpva-2.2-rc` (`3580b94`) with a verified 10-item hardening & harvest checklist (`output/ASSIGNMENT-B4-HARDENING.md`) and curated peer reference files (`output/harvest-refs/`).**
+Updated: 1 December 2026, Australia/Hobart. **Stage B4 hardening by OpenAI Codex (`gpt-6.2-astra`) committed cleanly at `c7f6f67` (`4,883` LOC across 17 `R/` files [+117 net LOC over B2], `0` dirty, `0` remotes, `0` leaks) and passed 100% of independent adviser verification (`R CMD build` `10.57 s`, `R CMD check --as-cran --no-manual` `0E/0W/1N` = `New submission`, `2,904 PASS`, Woodhen `15.20 s` R / `1,194 MB` RSS, large pedigree `2.10 s` [`5.50×`], uniform 12-gen panmictic pedigree `1.124 s` [`7.97×`], Grizzly exact `0.075`/`0.675`, and 10/10 live B3 blocker reproducers verified fixed). Fresh read-only Stage B5 diff audit workspace staged for Claude Fable 5.2 at `~/claude/openpva-2.2-audit`.**
 
 - **Track:** B — Project rebase & milestone completion (cycle 3)
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientists)
@@ -8,34 +8,31 @@ Updated: 1 December 2026, Australia/Hobart. **All three fresh-session B3 critiqu
 - **B2 curated baseline (from `v2.1.1`):** `fcc9befacdb2b27142f1e61056530d2b6057e72b` (`fcc9bef`)
 - **Project brief & locked Charter:** [brief.md](brief.md), [charter.md](charter.md) (`openpva-2.2-charter-2026-11-30`)
 
-## Stage B2 — Independent Verification Summary (1 Dec 2026)
+## Stage B2–B3 Summary (1 Dec 2026)
 
-| Family | Model | B2 commit | `R/` LOC / exports | Build & `--as-cran` check | Woodhen `strict` gate | Large pedigree | Uniform panmictic (`mean_F = 0.002639156231`) |
-|---|---|---|---|---|---|---|---|
-| **Codex** | `gpt-6.2-astra` | `3799799` | **4,766** (17) / 60+7 | **10.59 s**; `0E/0W/1N` (`2,763 PASS`, + real R 4.1.0 & R-devel `r91005`) | `15.84 s` / `16.91 s` / `1,204 MB` | `3.24 s` (`3.56×`) | `4.792 s` (`1.87×`) / **`213 MB`** |
-| **Claude** | `Fable 5.2` | `32aebbb` | 4,899 (15) / 60+7 | 11.65 s; `0E/0W/1N` (`3,857 PASS`) | **`15.62 s` / `16.64 s` / `1,203 MB`** | **`2.62 s` (`4.40×`)** | **`1.670 s` (`5.36×`)** / `239 MB` |
-| **Gemini** | `Gemini 4 Carbon High` | `85776f0` | 5,318 (15) / 60+7 | 11.70 s; `0E/0W/1N` (`4,223 PASS`) | `15.82 s` / `16.86 s` / `1,216 MB` | `3.16 s` (`3.65×`) | `1.718 s` (`5.21×`) / `223 MB` |
+- **B2 builds (independently verified):** `codex@3799799` (`4,766` LOC, `2,763 PASS`, `1.87×` panmictic), `claude@32aebbb` (`4,899` LOC, `3,857 PASS`, `5.36×` panmictic), `gemini@85776f0` (`5,318` LOC, `4,223 PASS`, `5.21×` panmictic). All three passed `0E/0W/1N` with identical 6 new exports.
+- **B3 fresh-session critiques & live reproduction:** Codex (`1,964` w) and Claude (`2,178` w) recommended `candidate-codex`; Gemini (`2,021` w) recommended `candidate-claude`. Direct live reproduction confirmed `candidate-codex` was the sole candidate passing Box–Muller preservation (`TRUE/TRUE`), stale-restart rejection, extreme-weight stability (`1e-310` to `1e308`), exact dispersal stay-shortfall, tampered dense kinship checks, and real R 4.1.0 + R-devel `r91005` verification — adjudicated as B4 backbone with a 10-item surgical hardening & peer-harvest checklist.
 
-## Stage B3 — Fresh-Session Cross-Critique & Live Adviser Adjudication (1 Dec 2026)
+## Stage B4 — Hardening & Targeted Harvest Sprint (complete & verified 1 Dec 2026)
 
-| Reviewer | Model | Words | Recommended backbone | Key independently verified catches |
-|---|---|---|---|---|
-| **Codex** | `gpt-6.2-astra` | 1,964 | **`candidate-codex`** | Self-caught standalone R-devel `110407L` survey header fallback to 626-word MT seed & ensemble `binom.kind` cache gap; `claude` `1e308` picker (`60/60`) & subnormal `1e-310` mating overflow (`60/30/0`); `claude` & `gemini` Box–Muller wipe and stale-restart cull; premature `mate_id = 3` & one-way dense slot check; `gemini` exact `z = 40` upper tail (`0.843841`) vs `1.0`. |
-| **Claude** | `claude-opus-5-5` | 2,178 | **`candidate-codex`** | Independently selected `candidate-codex` over `candidate-claude`; exposed `claude` `sample.int(prob=)` catastrophic cancellation, Box–Muller loss, stale restart, forged dense kinship bypass, and mistaken `go`/`rd1`/`rd2` proportional-harvest claim; caught `gemini` survey-callback RNG pollution (`cb_iso = FALSE`) and nonexistent report functions; exposed `codex` silent `fecundity[1]` drop and unbatched `.graph_block()`. |
-| **Gemini** | `Gemini 4 Carbon High` | 2,021 | `candidate-claude` | Independently reproduced `claude` tampered dense-kinship bypass (`values[2,2] <- 999`, `ids[2] <- NA` passed `strict`), `claude` `mating_process` `m × cap` blowup & reducible `life_table_metrics` (`T = 0.0632 < 1`), `gemini` mid-interval sire retention leak (`mid_sires = 1`), and diagnosed the Woodhen `strict` `+4%` dead-male slicing overhead in `R/process.R`. |
+- **Builder & commit:** OpenAI Codex (`gpt-6.2-astra`), workspace `~/codex/openpva-2.2-rc`, commit **`c7f6f67`** (diff vs. B4 base `3580b94`: 37 files, `+921 / -299` lines; `4,883` LOC across 17 `R/` files [`+117` net LOC over B2], `60` exports + `7` S3 methods, `NeedsCompilation: no`, `0` post-4.1 syntax, `0` leaks, `0` remotes, `0` dirty).
+- **Independently verified by adviser (clean `git archive c7f6f67`):**
+  - `R CMD build .` (`inst/doc/rosetta.html`, `162 KB`): **`10.57 s`**
+  - `_R_CHECK_SYSTEM_CLOCK_=0 R CMD check --as-cran --no-manual`: **`0 errors, 0 warnings, 1 NOTE` (`New submission` only)**, **`2,904 PASS / 0 FAIL / 0 WARN / 0 SKIP`** (`107.0 s` wall), vignette rebuild `OK`.
+  - **Woodhen `strict` gate** (`K = 30`, 1,000 × 40 yr, 8 fork): **`15.20 s` R / `16.45 s` wall / `1,194 MB` tree RSS**, `119.4` (`108.0–123.6`), `reconciled = TRUE` (lower RSS than `v2.1.1`'s `1,211 MB`; builder's 12 interleaved ABAB/BABA pairs: `-0.6%` median wall, `+1.0%` RSS, byte-identical census/events/accounting!).
+  - **`scripts/benchmark_large_pedigree.R`:** **`2.10 s`** (**`5.50×`** speedup vs. `v2.1.1`'s `11.54 s`; `kinship_error = 0`, `F_error = 0`, `mean_kinship_error = 4.34e-19`).
+  - **Uniform 12-gen panmictic traced pedigree (`N = 2,000`):** **`1.124 s` R / `1.47 s` wall / `221 MB` tree RSS**, `mean_F_gen12 = 0.002639156231` exact match (**`7.97×`** speedup vs. `v2.1.1`'s `8.958 s`).
+  - **`inst/examples/grizzly/run.R`:** exact **`0.075`** and **`0.675`**.
+  - **10/10 live B3 blocker reproducers re-run against `c7f6f67`:** **10/10 PASS** (`110407L` standalone survey `len=7, hdr=110407, warns=0`; premature `mate_id` & 2-way dense slot validation; `qbeta_norm(40, 0.5, 0.01) = 0.8438410024` & `sqrt(0.95*0.05)` rejected; `life_table_metrics` `fec[1]` rejected & reducible `T = NA`, `T = 2.8939 / cohort_T = 3.8829`; `survey_quota` `rule` first + `on_skip = "error"` + `ids` + stale restart rejected; Box–Muller `TRUE/TRUE`; `mating_process(clear = FALSE)` + `unmated_females`; `assign_process` integer coercion; `ema`/`ema_mcse` appended at end; dispersal `2 + 2 = 4` & genuine 6-field `v2.1.1` state compatibility).
+  - **Real multi-interpreter suites run by builder:** R 4.1.0 (`2,844 PASS`), R 4.6.2 (`2,904 PASS`), R-devel `4.7.0 r91005` BTPE (`2,852 PASS`), R-devel `4.7.0 r91005` Buggy BTPE (`2,852 PASS`) — plus caught & fixed a source-retaining PSOCK serialization bug on saved survey callbacks.
+- **Distillation gate (`95cf759`):** Skipped — net growth is only `+117` LOC over `candidate-codex` across all 10 hardening/harvest items with zero accidental complexity bloat.
 
-### Live Adviser Reproduction & Backbone Decision
+## Stage B5 — Brief Final Diff Audit (staged 1 Dec 2026)
 
-All key blockers were reproduced directly on the frozen installed libraries (`verify-B2/{codex,claude,gemini}/lib`):
-- **`candidate-codex` (`3799799`) wins on hard-to-retrofit invariants:** ONLY candidate passing Box–Muller cache preservation on both `run_scenario()` (`TRUE`) and `survey_process(rnorm)` (`TRUE`), ONLY candidate rejecting same-time stale survey restart (`REJECTED` vs `STALE_CULLED`), exact log-exponential weights across `1e-310` to `1e308`, exact dispersal stay-shortfall (`2 + 2 == 4`), tampered dense kinship caught, immediate mid-interval sire release (`mid_sires = 0`), leanest LOC (`4,766`), and real R 4.1.0 + R-devel `r91005` runs.
-- **Every `candidate-codex` defect is local and cleanly fixable/harvestable in B4 (10 items):** (1) translate `110407L` standalone survey header + ensemble `binom.kind` dispatch; (2) initial `mate_field` founder check + 2-way dense slot validation; (3) harvest Claude's 64-source level-batched `rowsum(..., reorder = FALSE)` `R/ancestry.R` with Gemini's on-demand levels; (4) `life_table_metrics()` reject `fecundity[1] > 0`, add `plus_group`, guarded stable + cohort generation time; (5) Gemini's `z > 0` `lower.tail = FALSE` upper tail + IEEE-754 boundary guard in `qbeta_norm()`/`beta_shapes()`; (6) bounded log-arrival capacity race + `clear = TRUE` + `unmated_females` in `mating_process()`; (7) `survey_quota(rule, field, on_skip = "error")` (`rule` first) + `ids`, `.field_values()` coercion in `assign_process()`, appended `ema` columns; (8) line-profile & trim Woodhen `strict` dead-male slicing; (9) Claude's half-year herd `rosetta.Rmd` section + contract/NEWS/Rd sync; (10) peer urn/capacity/sire tests & multi-interpreter verification.
-
-## Stage B4 — Hardening & Targeted Harvest Sprint (staged 1 Dec 2026)
-
-- **Builder:** OpenAI Codex (`gpt-6.2-astra`) in clean remote-free clone `~/codex/openpva-2.2-rc` (`3580b94`, exported from `candidate-codex@3799799`)
-- **Staged files:** `output/ASSIGNMENT-B4-HARDENING.md`, `output/CHARTER.md`, `output/harvest-refs/` (10 curated peer reference files), read-only `resources/`
-- **Planned Stage B5 Auditor:** Anthropic Claude (`Fable 5.2`), fresh read-only `GO / FIX-FIRST` diff audit after B4 verification.
+- **Auditor:** Anthropic Claude (`Fable 5.2`) in clean remote-free workspace `~/claude/openpva-2.2-audit` (`c7f6f67`, `0` remotes, `0` dirty)
+- **Staged files:** `output/B4-diff-3580b94-c7f6f67.patch` (`2,234` lines), `output/B4-hardening-report.md`, `output/CHARTER.md`, `output/ASSIGNMENT-B5-AUDIT.md`
+- **Target output:** `output/B5-audit.md` (`<= 1,000` words, **`GO`** or **`FIX-FIRST`**)
 
 ## Next action
 
-Launch Codex (`gpt-6.2-astra`) in `/home/bwbrook/codex/openpva-2.2-rc` against `output/ASSIGNMENT-B4-HARDENING.md`; report back once B4 commits on local `main` and saves `output/B4-hardening-report.md` so the adviser can independently verify all gates and stage Claude Fable's brief read-only Stage B5 diff audit.
+Launch a fresh read-only Stage B5 session for Claude (`Fable 5.2`) in `/home/bwbrook/claude/openpva-2.2-audit` against `output/ASSIGNMENT-B5-AUDIT.md`; report back once `output/B5-audit.md` lands so we can confirm `GO` (or fold any micro-polish) and decide timing for PR #5 + `v2.2.0` release once CRAN `2.1.1` finishes incoming review.
