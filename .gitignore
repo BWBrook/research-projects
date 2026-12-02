@@ -1,8 +1,6 @@
-# Machine-specific paths, staging snapshots and local data
-/local.json
-/*/local.json
-/*/work/
-/work/
+# Machine-specific paths, staging snapshots and local data (any nesting depth)
+local.json
+work/
 /tmp/
 local/
 outputs/

@@ -2,9 +2,21 @@
 
 > **Status:** developed in the open as a working record. This is work in progress: contents may change, and nothing here is peer-reviewed unless stated.
 
-Public adviser control hub for Barry W. Brook's active and archived multi-model projects run under the [`BWBrook/research-advisor`](https://github.com/BWBrook/research-advisor) framework. Each `<slug>/` folder tracks portable adviser records (`STATE.md`, `brief.md`, `charter.md`) while gitignoring machine-specific `local.json` and staging `work/` directories.
+Public adviser control hub for Barry W. Brook's active and archived multi-model projects run under the [`BWBrook/research-advisor`](https://github.com/BWBrook/research-advisor) framework. Each project has one top-level `<slug>/` folder (with multi-cycle projects nesting versioned cycles underneath, e.g. `openpva/v2.0/`, `openpva/v2.1/`, `openpva/v2.2/`). Portable adviser records (`STATE.md`, `brief.md`, `charter.md`) are tracked here while machine-specific `local.json` and staging `work/` directories are gitignored at every nesting depth.
 
 Keeping project logs here rather than inside `research-advisor` leaves the framework repository clean for external users while letting adviser sessions across machines sync project state cleanly without Git submodules or framework duplication.
+
+## Projects
+
+<!-- PROJECTS-TABLE:START -->
+| Project | Track | Upstream repo | Updated | Status |
+|---|---|---|---|---|
+| [`lantern/`](lantern/STATE.md) | Track D (D-Rebase pilot) | [`BWBrook/lantern`](https://github.com/BWBrook/lantern) | 2026-11-27 | Stage D2 complete and independently verified across all three frozen builds; ready for Founder hands-on playtest… |
+| [`openpva/`](openpva/STATE.md) | Track B (Project rebase) | [`BWBrook/OpenPVA`](https://github.com/BWBrook/OpenPVA) | 2026-12-02 | Released — v2.2.0 on GitHub & Zenodo (24735141); CRAN 2.1.1 in review |
+| [`rc-dates/`](rc-dates/STATE.md) | Track A (Manuscript rescue) | [`BWBrook/rc-dates`](https://github.com/BWBrook/rc-dates) | 2026-11-24 | Active — A3 — Fresh Gemini 4 Neon primary writer… |
+<!-- PROJECTS-TABLE:END -->
+
+The table above is maintained deterministically by [`scripts/update-readme.py`](scripts/update-readme.py) and refreshed automatically by GitHub Actions whenever any `STATE.md` changes on `main`. Each top-level `<slug>/STATE.md` may include an optional `<!-- project-meta ... -->` comment (`track`, `repo`, `status`, `updated`) to control its table row explicitly; otherwise the script reads the standard `STATE.md` header.
 
 ## Mounting inside `research-advisor`
 
@@ -18,7 +30,7 @@ Run from the root of `research-advisor`:
 git clone git@github.com:BWBrook/research-projects.git projects
 ```
 
-### Existing checkout with local `projects/*/local.json` or `projects/*/work/` (e.g. after `git pull` removes old tracked files)
+### Existing checkout with local `projects/*/local.json` or `projects/*/work/`
 
 Run from the root of `research-advisor` after pulling the latest `main`:
 
@@ -29,21 +41,12 @@ git -C projects fetch origin
 git -C projects checkout -B main --track origin/main
 ```
 
-This attaches `origin/main` directly around existing untracked `*/local.json` and `*/work/` directories without touching or moving local staging data.
+This attaches `origin/main` directly around existing untracked `local.json` and `work/` directories without touching or moving local staging data.
 
 ### Day-to-day adviser commits
 
 - Commit framework changes (`AGENTS.md`, `docs/`, `workflows/`, `prompts/`, `scripts/`, `examples/`) from `research-advisor` root with `git`.
-- Commit project-state updates (`projects/<slug>/{STATE,brief,charter}.md`) inside this nested repo with `git -C projects`.
-
-## Projects
-
-| Project | Track | Upstream repo | Status |
-|---|---|---|---|
-| [`lantern/`](lantern/STATE.md) | Track D (D-Rebase) | `BWBrook/lantern` | Active — D2 verified across trio; ready for Founder playtest & D3 audit |
-| [`openpva-2.1/`](openpva-2.1/STATE.md) | Track B (v2.1.0 cycle) | `BWBrook/OpenPVA` | Active — B4 hardening verified; B5 read-only diff audit staged |
-| [`rc-dates/`](rc-dates/STATE.md) | Track A (Manuscript rescue) | `BWBrook/rc-dates` | Active — A3 primary-writer draft verified; ready for `scrivmark` & A4 audit |
-| [`openpva/`](openpva/STATE.md) | Track B (v2.0.0 pilot) | `BWBrook/OpenPVA` | Closed — `v2.0.0` released (Zenodo DOI `10.5281/zenodo.24521839`) |
+- Commit project-state updates (`projects/<slug>/{STATE,brief,charter}.md` or `projects/<slug>/<cycle>/...`) inside this nested repo with `git -C projects`. Run `python3 projects/scripts/update-readme.py` before committing, or let the `Refresh README project table` workflow update `README.md` automatically on push.
 
 ## How this work is done
 
