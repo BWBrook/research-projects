@@ -1,13 +1,13 @@
 <!-- project-meta
-track: Track B (v2.0–v2.3 cycles)
+track: Track B (v2.0–v2.4 cycles)
 repo: BWBrook/OpenPVA
-status: Released — v2.3.0 on GitHub, Pages & Zenodo (24765302); CRAN 2.1.1 in review
+status: Active — v2.4.0 Stage B1 staged (authoring layer); v2.3.0 released & Pages live; CRAN 2.1.1 in review
 updated: 2026-12-03
 -->
 
 # OpenPVA — Project Index
 
-Updated: 3 December 2026, Australia/Hobart. **Latest release is `v2.3.0` (Presentation, Visual Lifecycle Inspection & Documentation Site — live at https://bwbrook.github.io/OpenPVA/, Zenodo DOI `10.5281/zenodo.24765302`, 5/5 live CI green, cross-lab audited by Astra). CRAN submission remains intentionally held until `OpenPVA 2.1.1` (`pkg_id=364669`) clears incoming human review.**
+Updated: 3 December 2026, Australia/Hobart. **Active cycle: `v2.4.0` Stage B1 (3-scientist Track B architectural conception for the declarative / GAPPS-style authoring front-end and non-programmer cookbook — staged and ready to launch). Latest release is `v2.3.0` (live at https://bwbrook.github.io/OpenPVA/, Zenodo DOI `10.5281/zenodo.24765302`, 5/5 live CI green). CRAN submission remains intentionally held until `OpenPVA 2.1.1` (`pkg_id=364669`) clears incoming human review.**
 
 - **Track:** B — Project rebase & milestone completion (plus in-house `v2.3` presentation cycle)
 - **Source repository:** `BWBrook/OpenPVA` (MIT licence)
@@ -19,6 +19,7 @@ Updated: 3 December 2026, Australia/Hobart. **Latest release is `v2.3.0` (Presen
 
 | Cycle | Focus | Status | Release / DOI | Details |
 |---|---|---|---|---|
+| [`v2.4/`](v2.4/STATE.md) | Declarative / GAPPS-style authoring front-end (separated inputs/tables compiling transparently to `pva_process()` / `scenario_spec()`) + non-programmer model-building cookbook *(3-scientist Track B)* | **Active — Stage B1 staged (3 Dec 2026)** | In progress | [STATE.md](v2.4/STATE.md) · [brief.md](v2.4/brief.md) |
 | [`v2.3/`](v2.3/STATE.md) | Presentation, visual lifecycle translation (`describe_lifecycle()`, `plot.pva_scenario()`, Mermaid/DOT), `litedown` GitHub Pages site, hex logo & hero graphic, `workflow.Rmd`, `docs/for-agents.md`, UX fixes *(in-house + Astra challenge)* | Closed (3 Dec 2026; CRAN held) | [`v2.3.0`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.3.0) / [`10.5281/zenodo.24765302`](https://doi.org/10.5281/zenodo.24765302) · [Docs](https://bwbrook.github.io/OpenPVA/) | [STATE.md](v2.3/STATE.md) |
 | [`v2.2/`](v2.2/STATE.md) | `GAPPS++` core release (targeted management, `mating_process()`, sire retention, substream-5 surveys, life tables, EMA, level-batched traced pedigree) | Closed (2 Dec 2026; CRAN held) | [`v2.2.0`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.2.0) / [`10.5281/zenodo.24735141`](https://doi.org/10.5281/zenodo.24735141) | [STATE.md](v2.2/STATE.md) · [charter.md](v2.2/charter.md) |
 | [`v2.1/`](v2.1/STATE.md) | Kinship-aware mating, neutral-locus gene drop, correlated environments, base plots, Rosetta vignette (`+ v2.1.1` R-devel CRAN fix) | Closed (30 Nov 2026; `2.1.1` in CRAN review) | [`v2.1.0`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.1.0) / [`10.5281/zenodo.24667167`](https://doi.org/10.5281/zenodo.24667167) · [`v2.1.1`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.1.1) | [STATE.md](v2.1/STATE.md) · [charter.md](v2.1/charter.md) |
@@ -26,5 +27,4 @@ Updated: 3 December 2026, Australia/Hobart. **Latest release is `v2.3.0` (Presen
 
 ## Upcoming horizon
 
-- **`v2.4/` (next 3-scientist Track B cycle):** Declarative / GAPPS-style model-building front-end (parameter tables + simplified named lifecycle builders compiling cleanly down to standard `OpenPVA` processes with inline override & custom-function escape hatches) + non-programmer model-building cookbook vignette.
-- **`v2.5/` (real-world policy stress test):** Tasmanian Maugean skate (*Zearaja maugeana*) conservation PVA (Macquarie Harbour population zones + Bathurst Harbour coastal route, environmental/hypoxia dynamics, mortality, headstarting, genetics, and monitoring) — learning and extending OpenPVA by doing.
+- **`v2.5/` (real-world policy stress test):** Tasmanian Maugean skate (*Zearaja maugeana*) conservation PVA (Macquarie Harbour population zones + Bathurst Harbour coastal route, environmental/hypoxia dynamics, mortality, headstarting, genetics, and monitoring) — learning and extending OpenPVA by doing once the `v2.4` authoring toolkit is in hand.
