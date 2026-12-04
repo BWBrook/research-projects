@@ -12,7 +12,7 @@ Keeping project logs here rather than inside `research-advisor` leaves the frame
 | Project | Track | Upstream repo | Updated | Status |
 |---|---|---|---|---|
 | [`lantern/`](lantern/STATE.md) | Track D (D-Rebase pilot) | [`BWBrook/lantern`](https://github.com/BWBrook/lantern) | 2026-11-27 | Stage D2 complete and independently verified across all three frozen builds; ready for Founder hands-on playtest… |
-| [`openpva/`](openpva/STATE.md) | Track B (v2.0–v2.4 cycles) | [`BWBrook/OpenPVA`](https://github.com/BWBrook/OpenPVA) | 2026-12-04 | Active — v2.4.0 B3 complete (3-0 Claude backbone + 21/21 defects reproduced); B4 hardening staged for Codex; CRAN… |
+| [`openpva/`](openpva/STATE.md) | Track B (v2.0–v2.4 cycles) | [`BWBrook/OpenPVA`](https://github.com/BWBrook/OpenPVA) | 2026-12-04 | Active — v2.4.0 B4 verified (21/21 fixes, 3,604 tests, 0E/0W/1N); B5 diff audit staged for Fable; CRAN 2.1.1 in review |
 | [`rc-dates/`](rc-dates/STATE.md) | Track A (Manuscript rescue) | [`BWBrook/rc-dates`](https://github.com/BWBrook/rc-dates) | 2026-11-24 | Active — A3 — Fresh Gemini 4 Neon primary writer… |
 <!-- PROJECTS-TABLE:END -->
 

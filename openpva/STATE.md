@@ -1,13 +1,13 @@
 <!-- project-meta
 track: Track B (v2.0–v2.4 cycles)
 repo: BWBrook/OpenPVA
-status: Active — v2.4.0 B3 complete (3-0 Claude backbone + 21/21 defects reproduced); B4 hardening staged for Codex; CRAN 2.1.1 in review
+status: Active — v2.4.0 B4 verified (21/21 fixes, 3,604 tests, 0E/0W/1N); B5 diff audit staged for Fable; CRAN 2.1.1 in review
 updated: 2026-12-04
 -->
 
 # OpenPVA — Project Index
 
-Updated: 4 December 2026, Australia/Hobart. **Active cycle: `v2.4.0` Stage B4 staged (unanimous 3-0 B3 backbone selection of `candidate-claude@a5681ed` with 21/21 claimed defects live-reproduced and rolled into a 14-item B4 hardening & harvest checklist for Codex `gpt-6.2-astra`, ahead of Fable B5 diff audit). Latest release is `v2.3.0` (live at https://bwbrook.github.io/OpenPVA/, Zenodo DOI `10.5281/zenodo.24765302`, 5/5 live CI green). CRAN submission remains intentionally held until `OpenPVA 2.1.1` (`pkg_id=364669`) clears incoming human review.**
+Updated: 4 December 2026, Australia/Hobart. **Active cycle: `v2.4.0` Stage B5 staged (Codex B4 hardening `bee818d` independently verified: 21/21 B3 reproducers fixed, 11/11 native `v2.3.0` parity, `3,604` assertions, `0E/0W/1N`, `17.81 s` vignettes; short read-only `GO / FIX-FIRST` B5 diff audit ready for Claude Fable 5.2). Latest release is `v2.3.0` (live at https://bwbrook.github.io/OpenPVA/, Zenodo DOI `10.5281/zenodo.24765302`, 5/5 live CI green). CRAN submission remains intentionally held until `OpenPVA 2.1.1` (`pkg_id=364669`) clears incoming human review.**
 
 - **Track:** B — Project rebase & milestone completion (plus in-house `v2.3` presentation cycle)
 - **Source repository:** `BWBrook/OpenPVA` (MIT licence)
@@ -19,7 +19,7 @@ Updated: 4 December 2026, Australia/Hobart. **Active cycle: `v2.4.0` Stage B4 st
 
 | Cycle | Focus | Status | Release / DOI | Details |
 |---|---|---|---|---|
-| [`v2.4/`](v2.4/STATE.md) | Piped `pva_model() \|> step_*()` + static pure `~` formula compiler, closure-free & structural ensembles, parameter-provenance audit, and non-programmer cookbook *(3-scientist Track B)* | **Active — B3 adjudicated (3-0 Claude backbone); Stage B4 staged (4 Dec 2026)** | In progress | [STATE.md](v2.4/STATE.md) · [charter.md](v2.4/charter.md) · [brief.md](v2.4/brief.md) |
+| [`v2.4/`](v2.4/STATE.md) | Piped `pva_model() \|> step_*()` + static pure `~` formula compiler, closure-free & structural ensembles, parameter-provenance audit, and non-programmer cookbook *(3-scientist Track B)* | **Active — B4 verified (`bee818d`); Stage B5 audit staged (4 Dec 2026)** | In progress | [STATE.md](v2.4/STATE.md) · [charter.md](v2.4/charter.md) · [brief.md](v2.4/brief.md) |
 | [`v2.3/`](v2.3/STATE.md) | Presentation, visual lifecycle translation (`describe_lifecycle()`, `plot.pva_scenario()`, Mermaid/DOT), `litedown` GitHub Pages site, hex logo & hero graphic, `workflow.Rmd`, `docs/for-agents.md`, UX fixes *(in-house + Astra challenge)* | Closed (3 Dec 2026; CRAN held) | [`v2.3.0`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.3.0) / [`10.5281/zenodo.24765302`](https://doi.org/10.5281/zenodo.24765302) · [Docs](https://bwbrook.github.io/OpenPVA/) | [STATE.md](v2.3/STATE.md) |
 | [`v2.2/`](v2.2/STATE.md) | `GAPPS++` core release (targeted management, `mating_process()`, sire retention, substream-5 surveys, life tables, EMA, level-batched traced pedigree) | Closed (2 Dec 2026; CRAN held) | [`v2.2.0`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.2.0) / [`10.5281/zenodo.24735141`](https://doi.org/10.5281/zenodo.24735141) | [STATE.md](v2.2/STATE.md) · [charter.md](v2.2/charter.md) |
 | [`v2.1/`](v2.1/STATE.md) | Kinship-aware mating, neutral-locus gene drop, correlated environments, base plots, Rosetta vignette (`+ v2.1.1` R-devel CRAN fix) | Closed (30 Nov 2026; `2.1.1` in CRAN review) | [`v2.1.0`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.1.0) / [`10.5281/zenodo.24667167`](https://doi.org/10.5281/zenodo.24667167) · [`v2.1.1`](https://github.com/BWBrook/OpenPVA/releases/tag/v2.1.1) | [STATE.md](v2.1/STATE.md) · [charter.md](v2.1/charter.md) |
