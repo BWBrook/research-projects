@@ -1,45 +1,44 @@
-# Current state — OpenPVA `v2.4.0` (Ergonomic Authoring Front-End & Cookbook — Stage B5 Staged)
+# Current state — OpenPVA `v2.4.0` (Ergonomic Authoring Front-End & Cookbook, Track B — COMPLETE)
 
-Updated: 4 December 2026, Australia/Hobart. **Stage B4 hardening & peer harvest complete and independently verified (`bee818d`: 14/14 checklist items, 21/21 live B3 reproducers resolved, 11/11 native `v2.3.0` byte-parity, `3,604` passing assertions, `0E/0W/1N` CRAN check, `17.81 s` vignettes, live `R 4.1.0` verified); fresh Stage B5 `GO / FIX-FIRST` read-only diff audit staged for Claude (`Fable 5.2`).**
+Updated: 4 December 2026, Australia/Hobart. **OpenPVA `v2.4.0` is complete, verified 5/5 green on live GitHub Actions CI (`R 4.1.0`, `R release`, `R devel`, macOS, Windows), merged via PR #7 onto `BWBrook/OpenPVA` `main` (`18a19de` / `4ae7f58`), deployed live to GitHub Pages (`https://bwbrook.github.io/OpenPVA/`), tagged `v2.4.0`, released on GitHub, and archived on Zenodo (`10.5281/zenodo.24822173`). All 5 temporary pilot workspaces have been archived into one verified `7.4 MB` zip and deleted. CRAN upload remains intentionally held until `OpenPVA 2.1.1` (`pkg_id=364669`) completes human review.**
 
 - **Track:** B — Project rebase & milestone completion (Cycle 4)
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientists)
 - **Source repository:** `BWBrook/OpenPVA`
-- **Starting tag / curated baseline:** `v2.3.0` (`93903a4ade32afc1b5889c37a694ce4808d9998a`, 5/5 live CI green, Pages live) → curated single-commit baseline `60756cb06504ff8ac3f3021d3c0720cf1b191abf`
+- **Starting tag / curated baseline:** `v2.3.0` (`93903a4ade32afc1b5889c37a694ce4808d9998a`) → curated single-commit baseline `60756cb06504ff8ac3f3021d3c0720cf1b191abf`
 - **Project brief & locked Charter:** [brief.md](brief.md) · [charter.md](charter.md) (`openpva-2.4-charter-2026-12-03`)
 
-## Stage B2–B3 Summary (4 Dec 2026)
+## Released artefacts (4 Dec 2026)
 
-- All three B2 builds (`codex@999d0ff`, `claude@a5681ed`, `gemini@2662bc0`) converged on the exact 20 new exports (`82` total) and passed `0E/0W/1N` on `R 4.6.2`.
-- Stage B3 cross-critique unanimously selected **`candidate-claude@a5681ed`** (`3-0`) as the B4 backbone while exposing 21 concrete defects (all 21 live-reproduced on disk with zero false positives), folded into a 14-item B4 hardening & peer-harvest checklist.
+- **Pull request:** `BWBrook/OpenPVA#7` (`a301523` → merge commit `18a19de`, `55` files, `+5,899 / -224`, `8,000` R LOC, `82` exports, `18` S3 methods, `3,640` passing assertions)
+- **Live CI (Run `47301993917`, HEAD `a301523`):** **5/5 green**
+  - `ubuntu-24.04 / R release` (PDF manual + HTML Tidy + V8 + Pandoc + strict 1-NOTE gate): `5m 00s` — `success`
+  - `ubuntu-24.04 / R devel`: `4m 26s` — `success`
+  - `ubuntu-24.04 / R 4.1.0` (`--vanilla` PSOCK floor check): `4m 55s` — `success`
+  - `macos-latest / R release`: `4m 09s` — `success`
+  - `windows-latest / R release`: `2m 26s` — `success`
+- **Live documentation site:** https://bwbrook.github.io/OpenPVA/ (`Run 47302874176`, built `1m 17s` + deployed `9s`, `HTTP/2 200` on `/` and `/doc/cookbook.html`, displaying `v2.4.0`, `82 exports`, and `devtools::install_github` instructions)
+- **Release tag & `CITATION.cff` commit:** `v2.4.0` @ `4ae7f5826da440ee93c8c9100be5cf17fef25bf2`
+- **GitHub Release:** https://github.com/BWBrook/OpenPVA/releases/tag/v2.4.0 (`OpenPVA_2.4.0.tar.gz`, `797,168 B`, SHA-256 `c2713350f9fbbb3e72d7af9c162e0a80000c450f8527ca08a26785740b594fef`)
+- **Zenodo archive (published):** https://zenodo.org/record/24822173
+  - Version DOI: `10.5281/zenodo.24822173` (`OpenPVA-v2.4.0.zip` `571,605 B`, MD5 `f7a9bd02d744513a0388a2d534d0189c`; `OpenPVA_2.4.0.tar.gz` `797,168 B`, MD5 `b54829d834f1eb0db83621532586881f`)
+  - Concept DOI (all versions): `10.5281/zenodo.24521838`
+- **CRAN status:** Held intentionally pending human review of `OpenPVA 2.1.1` (`pkg_id=364669`).
+- **Pilot archive (local gitignored):** `projects/openpva/v2.4/work/openpva-2.4-pilot-archive-2026-12-04.zip` (`7.4 MB`, `7,696,921 B`, SHA-256 `55af13147274b11baa2b90169effec28111c255b096f441b98a0e76e48805a18`, `unzip -tq` clean). All 5 temporary workspaces removed; read-only GAPPS II 1.3 fossil reference retained intact.
 
-## Stage B4 Independent Verification (`bee818d`, 4 Dec 2026)
+## Stage B1–B5 Record
 
-- **Builder:** OpenAI Codex (`gpt-6.2-astra`) across 3 clean commits (`18c6c38`, `2008dd4`, `bee818d`) atop `a216ecf` (`candidate-claude@a5681ed`): `32` files, `+1,178 / -425` (net `+297` R LOC → `7,941` total R LOC). Distillation skipped cleanly.
-- **API & baseline integrity:** `82` exports, `18` S3 methods (`+S3method(print, pva_parameters)`). `woodhen/model.R`, `grizzly/model.R`, and all `23` original `v2.3.0` test files untouched byte-for-byte.
-- **Live B3 reproducers:** **21/21 PASS** on frozen `git archive HEAD` (`bee818d`), including `scenario` param precedence, `litter_poisson(1)` stale-override rejection, Box–Muller cached normal parity (`0.7926958`), disabled factory `0` calls, all 4 field-plan/schedule/survey/initial-census compile errors, scheduled catastrophe flag reset, stratified & finite-band rate checks, scalar dispersal destination recycling, all-female `read.csv()` `"F" -> FALSE`, `ifelse()` logical probabilities, `env_trend(~slope * time)` & anomaly check, `N0 = 0` audit print, positional `patch_counts`, `shift_logit(deviation = 0, probability = rate("s"))` domain check, `evidence.*` disambiguation, distinct literal audits, `init_fun` field defaults, CSV `type = "character"` preservation, and `validation = "fast"` default propagation.
-- **Native `v2.3.0` parity:** **11/11 BYTE-IDENTICAL** (grizzly + minimal lifecycle tables, diagrams, census, events).
-- **Tests, floor, site, vignettes & CRAN:**
-  - `scripts/run_tests.R`: **`3,604` passed, `0` failed/warnings/skips** (`87.8 s`).
-  - `scripts/build_rd.R`: **ZERO DIFF**.
-  - `scripts/check_r_floor.R`: **PASS** on `R 4.6.2` (and verified by Codex on live `R 4.1.0 (2021-05-18)`).
-  - `scripts/build_site.R`: **PASS** (`8` HTML pages including `doc/cookbook.html`).
-  - Uniform `litedown::fuse`: `cookbook 4.86 s + rosetta 5.32 s + workflow 7.63 s = 17.81 s`.
-  - `_R_CHECK_SYSTEM_CLOCK_=0 R CMD check --as-cran --no-manual`: **`0 errors, 0 warnings, 1 NOTE`** (`New submission` only, `151.03 s`).
-- **Counterbalanced 4-arm cold Woodhen `strict` gate (`base, b4, b4, base`, 8 fork workers):**
-  - Baseline `v2.3.0`: wall `17.23 / 17.06 s`, summed tree RSS `1,204 / 1,211 MB`, biology `119.4 [108.0–123.6]`, `reconciled = TRUE`.
-  - B4 (`bee818d`): wall `17.20 / 18.76 s`, summed tree RSS `1,278 / 1,270 MB` (`+66 MB / +5.5%`, down `~25 MB` from `candidate-claude`'s `1,296–1,299 MB`), biology `119.4 [108.0–123.6]`, `reconciled = TRUE`.
+- **B1 three-way architectural divergence (3 Dec 2026):** Codex (`gpt-6.2-astra`, minimal 4-export recipe compiler), Claude (`Fable 5.2`, 12-export self-describing `pva_term` algebra on native constructors), and Gemini (`Gemini 4 Carbon High`, 18-export piped `pva_model() |> step_*()` + static `codetools` `~` formula compiler). Barry selected Gemini's piped blueprint + static `~` formula backbone strengthened with Codex's structural ensembles/override provenance and Claude's parameter-evidence audits (`openpva-2.4-charter-2026-12-03`).
+- **B2 independent builds & adviser verification (4 Dec 2026):** All three builds (`codex@999d0ff`, `claude@a5681ed`, `gemini@2662bc0`) converged on the exact same 20 new exports (`82` total) and passed `0E/0W/1N` on `R 4.6.2`. Independent adviser probes verified 11/11 native `v2.3.0` parity on `candidate-claude` alone (Codex & Gemini shifted grizzly `autumn_harvest` from `management` to `demography`, and Gemini also cited 7 non-existent helper names in its prose report).
+- **B3 cross-critique & 21/21 live reproductions (4 Dec 2026):** Unanimous `3-0` selection of `candidate-claude@a5681ed` as B4 backbone, with every family uniquely catching real release blockers (Codex: silent `scenario` param erasure, Box–Muller cached normal consumption, 4 field-plan/schedule holes, `shift_logit` rate domain; Claude: silent permanent-`TRUE` scheduled catastrophe flag; Gemini: scalar dispersal destination crash, stratified/finite-band rate bypass, `env_trend` formulas, `N0 = 0` print crash, positional `patch_counts`; multi-family: built-in helper `opaque = TRUE` poisoning, all-female CSV `"F" -> FALSE`, logical `ifelse()` probabilities). All 21 defects reproduced live on disk.
+- **B4 hardening (`bee818d`) + B5 `FIX-FIRST` (`B1` + `P1`) + B4.1 (`6df596f`, 4 Dec 2026):** Codex (`gpt-6.2-astra`) resolved all 14 checklist items (`21/21` reproducers verified, `11/11` native parity, cold Woodhen RSS trimmed `~25 MB` via compact unstratified `R/rates.R`, live `R 4.1.0` passed). Claude (`Fable 5.2`)'s read-only B5 diff audit cleared all major seams as `GO` while catching one real silent wrong-result blocker (`B1`: indirect `params` callbacks receiving stripped lists), one `O(N^2)` PSOCK ensemble payload resend (`P1`), and a stage-stratified rate-table rejection (`juvenile 0–1`, `adult 2+`). Codex resolved all three in `6df596f` (`10.5×` PSOCK payload drop, `3,640` passing assertions).
+- **Pre-merge CI catch (`a301523`):** Live `R 4.1.0` CI caught one genuine `R 4.1.0`-only quirk (`unique()` on a 0-column `data.frame(row.names = 1L)` drops to 0 rows in R 4.1.0 before R 4.2), fixed in `R/rates.R` before 5/5 green CI and merge.
 
-## Stage B5 Diff Audit & B4.1 Surgical Fix (4 Dec 2026)
+## Cycle 4 Retrospective
 
-- **Auditor:** Anthropic Claude (`Fable 5.2`) audited `a216ecf..bee818d` read-only and returned **`Verdict: FIX-FIRST`**:
-  - **Blocker `B1` (verified directly in `R/model.R:604-612, 846-847`):** `.resolve()` dropped `used$opaque` and `.compile_step()` passed `user_params[meta$uses]`, silently stripping indirectly read parameters (`cfg <- params; cfg$harsh` ran at survival `1` instead of `0`, yielding `20, 20, 20` vs `20, 0, 0`).
-  - **Recommended `P1` (`R/ensemble.R:297, 338-347`, `R/scenario.R:191-205`):** PSOCK authored ensembles packed all compiled member scenarios into shared `payload`, causing `O(N^2)` per-task resending and scanning all expanded members instead of `models`.
-  - **Non-blocking stage-stratum refinement (`R/rates.R:170-207`):** Stage-stratified tables (`juvenile 0–1`, `adult 2+`) were falsely rejected by the per-stratum newborn & open-terminal rules even when `step_assign()` transitions stages.
-  - **All other seams cleared `GO`:** matching schedules, helper tagging, scheduled catastrophe reset, survey identity, compact `R/rates.R` lookup, cache fingerprint, ensemble precedence, `validation`, and docs.
-- **Stage B4.1 staged:** Surgical 3-item fix prompt (`output/ASSIGNMENT-B4-FIX.md`, `SHA-256: 40636e4a...`) placed in Codex's B4 workspace atop `bee818d`.
-- **Standing CRAN hold:** `OpenPVA 2.1.1` (`pkg_id=364669`) remains awaiting CRAN human review; `v2.2.0` and `v2.3.0` remain held off CRAN.
+- **Highest-value process lesson:** Having **three distinct labs** inspect the same frozen B2 builds in B3 plus a **cross-family B5 diff audit** by the original backbone author caught **four separate silent wrong-result bugs** (`scenario` contrast erasure, permanent scheduled catastrophe flag, built-in helper `opaque` poisoning disabling stale-override checks, and indirect `params` stripping) that unit tests and single-family self-review missed, and live `R 4.1.0` CI caught an R-version-specific `unique()` edge case on 0-column data frames. Every single stage paid for itself directly in scientific correctness.
 
-## Next action
+## Next horizon
 
-Run the short Stage B4.1 surgical fix in Codex Desktop (`B1` + `P1` + stage-stratum rate refinement), verify the tiny diff independently (plus quick Fable sign-off), then land PR #7 onto `BWBrook/OpenPVA` (5/5 live CI + Pages redeploy + `v2.4.0` tag + GitHub Release + Zenodo archive + pilot archive cleanup).
+- **`v2.5.0` (real-world policy stress test — "learning & building by doing"):** Tasmanian **Maugean skate (*Zearaja maugeana*)** conservation PVA (Macquarie Harbour spatial zones, coastal dispersal/translocation route to Bathurst Harbour, environmental/hypoxia regimes, mortality, headstarting, genetics, and monitoring) using the full `v2.4.0` toolkit.
+- **CRAN update:** Submit latest `OpenPVA` to CRAN only once `OpenPVA 2.1.1` (`pkg_id=364669`) clears incoming human review.
