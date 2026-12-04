@@ -30,11 +30,16 @@ Updated: 4 December 2026, Australia/Hobart. **Stage B4 hardening & peer harvest 
   - Baseline `v2.3.0`: wall `17.23 / 17.06 s`, summed tree RSS `1,204 / 1,211 MB`, biology `119.4 [108.0–123.6]`, `reconciled = TRUE`.
   - B4 (`bee818d`): wall `17.20 / 18.76 s`, summed tree RSS `1,278 / 1,270 MB` (`+66 MB / +5.5%`, down `~25 MB` from `candidate-claude`'s `1,296–1,299 MB`), biology `119.4 [108.0–123.6]`, `reconciled = TRUE`.
 
-## Stage B5 status (4 Dec 2026)
+## Stage B5 Diff Audit & B4.1 Surgical Fix (4 Dec 2026)
 
-- Fresh remote-free Stage B5 read-only audit clone staged for **Anthropic Claude (`Fable 5.2`)** at `bee818d` (`a216ecf..bee818d` diff intact) with `output/ASSIGNMENT-B5.md` (`SHA-256: 161caac1...`) and `output/B4-VERIFIED-METRICS.md`.
+- **Auditor:** Anthropic Claude (`Fable 5.2`) audited `a216ecf..bee818d` read-only and returned **`Verdict: FIX-FIRST`**:
+  - **Blocker `B1` (verified directly in `R/model.R:604-612, 846-847`):** `.resolve()` dropped `used$opaque` and `.compile_step()` passed `user_params[meta$uses]`, silently stripping indirectly read parameters (`cfg <- params; cfg$harsh` ran at survival `1` instead of `0`, yielding `20, 20, 20` vs `20, 0, 0`).
+  - **Recommended `P1` (`R/ensemble.R:297, 338-347`, `R/scenario.R:191-205`):** PSOCK authored ensembles packed all compiled member scenarios into shared `payload`, causing `O(N^2)` per-task resending and scanning all expanded members instead of `models`.
+  - **Non-blocking stage-stratum refinement (`R/rates.R:170-207`):** Stage-stratified tables (`juvenile 0–1`, `adult 2+`) were falsely rejected by the per-stratum newborn & open-terminal rules even when `step_assign()` transitions stages.
+  - **All other seams cleared `GO`:** matching schedules, helper tagging, scheduled catastrophe reset, survey identity, compact `R/rates.R` lookup, cache fingerprint, ensemble precedence, `validation`, and docs.
+- **Stage B4.1 staged:** Surgical 3-item fix prompt (`output/ASSIGNMENT-B4-FIX.md`, `SHA-256: 40636e4a...`) placed in Codex's B4 workspace atop `bee818d`.
 - **Standing CRAN hold:** `OpenPVA 2.1.1` (`pkg_id=364669`) remains awaiting CRAN human review; `v2.2.0` and `v2.3.0` remain held off CRAN.
 
 ## Next action
 
-Run the short read-only `GO / FIX-FIRST` Stage B5 diff audit with Claude (`Fable 5.2`), fold any verified micro-fix if `FIX-FIRST`, then land PR #7 onto `BWBrook/OpenPVA` (5/5 live CI + Pages redeploy + `v2.4.0` tag + GitHub Release + Zenodo archive + pilot workspace archive cleanup).
+Run the short Stage B4.1 surgical fix in Codex Desktop (`B1` + `P1` + stage-stratum rate refinement), verify the tiny diff independently (plus quick Fable sign-off), then land PR #7 onto `BWBrook/OpenPVA` (5/5 live CI + Pages redeploy + `v2.4.0` tag + GitHub Release + Zenodo archive + pilot archive cleanup).
