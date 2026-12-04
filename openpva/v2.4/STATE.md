@@ -1,6 +1,6 @@
-# Current state — OpenPVA `v2.4.0` (Ergonomic Authoring Front-End & Cookbook — Stage B2 Staged)
+# Current state — OpenPVA `v2.4.0` (Ergonomic Authoring Front-End & Cookbook — Stage B3 Staged)
 
-Updated: 3 December 2026, Australia/Hobart. **Stage B1 complete across all three independent model families; Charter locked (`openpva-2.4-charter-2026-12-03`) per Barry's selection; Stage B2 staged and ready to launch.**
+Updated: 4 December 2026, Australia/Hobart. **Stage B2 complete and independently verified across all three frozen `git archive HEAD` snapshots (`codex@999d0ff`, `claude@a5681ed`, `gemini@2662bc0`); fresh-session Stage B3 cross-critique packets staged and ready to launch.**
 
 - **Track:** B — Project rebase & milestone completion (Cycle 4)
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientists)
@@ -8,23 +8,32 @@ Updated: 3 December 2026, Australia/Hobart. **Stage B1 complete across all three
 - **Starting tag / curated baseline:** `v2.3.0` (`93903a4ade32afc1b5889c37a694ce4808d9998a`, 5/5 live CI green, Pages live) → curated single-commit baseline `60756cb06504ff8ac3f3021d3c0720cf1b191abf` (`111` manifest files)
 - **Project brief & locked Charter:** [brief.md](brief.md) · [charter.md](charter.md) (`openpva-2.4-charter-2026-12-03`)
 
-## Stage B1 summary (3 Dec 2026)
+## Stage B2 Independent Adviser Verification (4 Dec 2026, `R 4.6.2`)
 
-All three scientists delivered strictly isolated, read-only B1 briefs (`60756cb`, zero repo edits) proposing three genuinely distinct authoring paradigms:
+All three frozen builds independently converged on the **exact same 20 new export names** (`82` total exports), preserved untouched `inst/examples/woodhen/model.R`, `inst/examples/grizzly/model.R`, and all 23 baseline test files, and passed `build_rd.R` (zero diff), static `R 4.1.0` / ASCII scans, `check_r_floor.R`, 8-page `litedown` site builds (`cookbook.html` present), and `R CMD check --as-cran --no-manual` (`0 errors / 0 warnings / 1 NOTE` — `New submission` only):
 
-- **Codex (`gpt-6.2-astra`, `1,786` words):** Minimal 4-export recipe compiler (`pva_model()`, `pva_step()`, `pva_ref()`, `compile_scenario()`). Strongest on tiny footprint, strict override provenance, and structural model switching (`build = list(...)` via `design$model`); narrow expressiveness ceiling on combined modifiers.
-- **Claude (`Fable 5.2`, `1,794` words):** 12-export self-describing `pva_term` algebra plugged directly into native `*_process()` constructors (`pva_inputs()`, `param()`, `field()`, `global()`, `rate()`, `count()`, `during()`, `term()`, `pva_model()`, `as_scenario()`, `describe_parameters()`). Zero duplicate step verbs and zero AST rewriting; noisier Lisp-like syntax (`term(shift_logit, ...)`) for non-programmers.
-- **Gemini (`Gemini 4 Carbon High`, `1,864` words):** 18-export piped blueprint compiler (`pva_model() |> step_*() |> compile_scenario()`) with static compile-time pure `~` formula rewriting (`codetools`) into `asNamespace("OpenPVA")`-bound closures, centralised custom `fields` defaults, GAPPS `when`/`enabled` modifiers, and `run_pva_ensemble(..., build = model, seed_by = TRUE)`. Closest to the GAPPS + STELLA vision and highest ecological readability, with zero runtime `eval()` overhead or `.GlobalEnv` PSOCK leaks.
+| Metric | Baseline `v2.3.0` (`60756cb`) | `candidate-codex` (`999d0ff`) | `candidate-claude` (`a5681ed`) | `candidate-gemini` (`2662bc0`) |
+|---|---:|---:|---:|---:|
+| Total `R/*.R` LOC | `4,883` | **`7,007`** | `7,644` | `9,300` |
+| Exports / S3 methods | `62 / 12` | `82 / 13` | `82 / 17` | `82 / 15` |
+| `scripts/run_tests.R` assertions | `2,973` | `3,177` (`69.8 s`) | **`3,422`** (`78.8 s`) | `3,129` (`83.7 s`) |
+| Uniform 3-vignette fuse time | `25.5 s` *(2 vig)* | **`11.48 s`** (`0.85` cb) | `16.61 s` (`4.73` cb) | `16.42 s` (`4.45` cb) |
+| Counterbalanced Woodhen wall (2 passes) | `13.12 / 16.06 s` | `16.52 / 16.29 s` | `16.30 / 16.24 s` | `16.05 / 16.25 s` |
+| Counterbalanced Woodhen peak tree RSS | `1,201 / 1,202 MB` | **`1,224 / 1,226 MB`** (`+1.9%`) | `1,299 / 1,296 MB` (`+8.0%`) | `1,310 / 1,300 MB` (`+8.6%`) |
+| Native `v2.3.0` parity (11 checks incl. grizzly) | — | `7/11` (grizzly harvest role shifted) | **`11/11` byte-identical** | `6/11` (grizzly role + extra native cols) |
+| `print(model)` / `print(describe_model)` | — | Missing (raw 147-line / 58-line lists) | Clean (`5` / `18` lines) | Clean (`1` / `35` lines) |
+| `compile_scenario(validation = ...)` | — | `c("strict", "fast")` | Logical `TRUE`/`FALSE` | Omitted |
 
-**Decision (Barry, 3 Dec 2026):** Locked **Gemini's piped `pva_model() |> step_*()` + static pure-expression `~` formula compiler** as the Charter backbone, strengthened with **Codex's** structural model switching (`design$model`) + base-vs-overridden provenance and **Claude's** `describe_parameters()` evidence table + plain-list `fields`/`newborn_fields` + explicit `role` tags + verified `v2.3.0` doc/example fixes.
+- **Additional verified findings:**
+  - All three compiled closures confirmed `FALSE` for runtime `eval()`/`list2env()`.
+  - `candidate-claude` (`a5681ed`) exposes explicit native-aligned formals across all `step_*()` builders, `describe_model(..., life_table = ...)`, and 5 equivalence oracles; `candidate-codex` hides most step arguments behind `...`; `candidate-gemini` has inconsistent positional `name` ordering, renamed `breeding`/`litter`, and a **report-vs-code integrity defect** (`B2-report.md` cites 7 non-existent function names such as `dispersal_AgeSex`, `env_normal`, `kinship_F` absent from its `R/`/`vignettes/`/`tests/`).
+- **Preliminary adviser lean for B3 challenge:** `candidate-claude` (`a5681ed`) as B4 backbone, with potential targeted harvests from `candidate-codex` (memory footprint / `R/rates.R`, `validation = c("strict", "fast")`, `workflow.Rmd` prose) and `candidate-gemini` (logical-indicator probability coercion, `namespace:OpenPVA` rate binding). All three fresh-session B3 reviewers are explicitly instructed to challenge this lean on evidence.
 
-## Stage B2 status (3 Dec 2026)
+## Stage B3 status (4 Dec 2026)
 
-- **Staged identically across all three clones (`60756cb`, clean `git status`):**
-  - `output/CHARTER.md` (`SHA-256: 6f05c395...`)
-  - `output/ASSIGNMENT-B2.md` (`SHA-256: da4e5816...`, including verified host pre-flight: `R 4.6.2`, `codetools 0.2.20`, `litedown 1.0`, `testthat 3.3.2`, `--vanilla` note for `~/.Rprofile`, and `^resources$` `.Rbuildignore` note)
-- **Standing CRAN hold:** `OpenPVA 2.1.1` (`pkg_id=364669`) remains awaiting CRAN incoming review; `v2.2.0` and `v2.3.0` remain intentionally held off CRAN.
+- Frozen read-only `output/b3-packet/` (`389` hardlinked files) and byte-identical `output/ASSIGNMENT-B3.md` (`SHA-256: 85d42471...`) staged across all three isolated workspaces (clean `git status`).
+- **Standing CRAN hold:** `OpenPVA 2.1.1` (`pkg_id=364669`) remains awaiting CRAN human review; `v2.2.0` and `v2.3.0` remain held off CRAN.
 
 ## Next action
 
-Launch Stage B2 across all three independent scientist workspaces (Codex `gpt-6.2-astra`, Claude `Fable`, Gemini `Gemini 4 Carbon (High)`), collect the three frozen builds and `output/B2-report.md` reports, run independent adviser verification (O1–O5 + real R 4.1.0/R-devel checks), and stage fresh-session B3 cross-critique.
+Launch **fresh-session, read-only Stage B3 cross-critique** across all three model families (Codex `gpt-6.2-astra`, Claude `Fable`, Gemini `Gemini 4 Carbon (High)`), independently reproduce every claimed blocker on disk, lock the B4 integration & harvest checklist, and proceed to B4 hardening + B5 diff audit.
