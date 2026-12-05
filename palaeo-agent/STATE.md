@@ -1,13 +1,13 @@
 <!-- project-meta
 track: Track B (Project rebase)
 repo: BWBrook/palaeo-agent
-status: Active — B3 adjudicated (unanimous 3-0 Claude backbone, 7 blockers live-reproduced); B4 hardening staged for Codex
+status: Active — Stage B4 verified (Codex 53aecaa passed all gates & 15/15 live probes); Stage B5 read-only diff audit staged for Claude
 updated: 2026-12-06
 -->
 
 # Current state — `palaeokit` (Track B, rebased from `palaeo-agent`)
 
-Updated: 6 December 2026, Australia/Hobart. **Fresh-session Round B3 cross-critique is complete (`3/3` clean isolation) and adjudicated on live-reproduced evidence: unanimous `3-0` adoption of `candidate-claude` (`fe8e090`) as the Cycle 1 backbone, with `7` release blockers and `9` targeted peer harvests/fixes verified directly on disk. Single-builder Stage B4 hardening workspace (`~/codex/palaeokit-1.0`) and `output/ASSIGNMENT-B4.md` are staged for Codex (`gpt-6.2-astra`).**
+Updated: 6 December 2026, Australia/Hobart. **Stage B4 hardening (`53aecaa` by Codex `gpt-6.2-astra`) is complete and independently verified on a clean `git archive` export with `Rscript` absent from `PATH`: all `7/7` `[BLOCKER]` fixes, all `9/9` `[IMPORTANT]` harvests, and every Charter release gate passed. Read-only Stage B5 (`GO / FIX-FIRST`) diff audit workspace (`~/claude/palaeokit-audit`) and `output/ASSIGNMENT-B5.md` are staged for Claude (`Fable 5.2`).**
 
 - **Track:** B — Project rebase & completion (Cycle 1)
 - **Lead scientist:** Barry W. Brook
@@ -18,34 +18,33 @@ Updated: 6 December 2026, Australia/Hobart. **Fresh-session Round B3 cross-criti
 - **Curated single-commit baseline:** `0dae926ddf0433bb4ab61a19b51f27e57a52e8c5` (`0dae926`, `551` manifest files)
 - **Brief & Active Charter:** [brief.md](brief.md) · [charter.md](charter.md) (`palaeokit-1.0-charter-2026-12-05`)
 
-## Scientists — Verified B2–B3 Summary
+## Stage B4 Independent Verification (`53aecaa` vs `fe8e090` backbone)
+
+Verified directly on clean `git archive 53aecaa` (`work/frozen-B4/B4-VERIFIED-METRICS.md`):
+- **Diff & footprint:** `142` files (`+3,978 / -8,862`, net **-4,884** lines; dead `0.2` run bundles pruned); `src/palaeokit/` = `13,736` LOC (`+602` vs `fe8e090`); `tests/` = `7,239` LOC; `guide.md` = **`60`** lines.
+- **Oracle index & honesty (`B7`):** `scripts/build_index.py --check` exits `0`; `90` ops (**48 verified / 42 cross-checked / 0 experimental**); `uncovered_variants: {}`; all 7 ported baseline kernels `verified`; `0` `docs/conventions.md` tier contradictions; pure stdlib `oracles/morphometrics/closed_forms.py` and live `vegan::permutest` in `permdisp.r.json` (`4,897 / 5,040` verified live against host `R 4.6.2 / vegan 2.7.6`, plus `chao1` vs `vegan::estimateR`).
+- **Offline `pytest` (no R on `PATH`, Python `3.12.13`, NumPy `2.5.5`, SciPy `1.18.1`):**
+  - Exported offline (`dielasma.dat` + `llanvirn.dat`, no pandas): **2,405 passed, 17 skipped, 0 failed** in **`30.33 s`**.
+  - Supplied all 17 legacy PAST files (`.dat` + `.nex`, no pandas): **2,421 passed, 1 skipped [pandas], 0 failed** (`test_readers.py` 57/57; Codex confirmed 2,422/2,422 with pandas in `30.23 s`).
+- **Wheel, sdist & Python 3.11 isolation:** Minimal wheel **`260,355 B`** (`54` files, `guide.md` shipped), sdist **`276,074 B`** (`58` files, `0` forbidden leaks). Isolated minimal venv installs strictly 3 packages (`palaeokit 1.0.0`, `numpy 2.5.5`, `scipy 1.18.1`); cold `import palaeokit` **`0.65–0.69 ms`**; `p.plot()` raises `matplotlib_missing`; Python **`3.11.18`** wheel install & smoke passed.
+- **Scaling & summed tree RSS:** `2,000 × 200` assemblage **`0.534 s`** (`bray_curtis` `0.224 s`, down from B2 `0.378 s`), max summed process-tree RSS **`264.6 MiB`** (worker `245.8 MiB`, down from B2 `284.1 MiB`); `500 × 100` CONISS **`0.241 s`** / **`62.6 MiB`** (`< 500 MiB` gate).
+- **PAST 5.4 & blind archive:** `compare_past_captures.py` matched **`1,059 / 1,059`** across 13 cases; `r16.dat` exact `46 B` intact.
+- **Live checklist probes (`15 / 15` passed):** Every live B1–B7 blocker reproducer and I1–I8 harvest probe passed independently (`path_outside_root` on bare/symlink/outlines, embedded replay after deleting source file, `matrix_alignment`/`count_range`/`invalid_count` intake guards, distinct column-order `record.id`, exact `10^12` int diff & `allow_nan=False`, deterministic `rng=None`, thread-safe `ContextVar`, `rda` `2/24`, `cca` `+inf` `2/6`, `ca` `no_variation`, `rma_groups` `discordant_slope_signs`, `wa` ID alignment, `wapls` comp-1 stability, `mat` `3×3` identity LOO abstention, `permdisp` residual permutation, all 7 free-perm tests refusing ordered data with `ordered_design` on `False`/`"yes"`/`1`, `raup_crick` 50-empty-column `0.0` invariance, `ripley_k` `unsupported_radius`, `lomb_scargle` `n=4` diagnostic, EFA chirality-preserving canonicalisation + `unidentified_phase`, Alroy corrected 3T + `durations` + Marshall `range_ci`, `duplicate_ids="disambiguate"`, `chao1(small_sample=False)`, `nmds.plot(kind="shepard")`, `pca.plot(kind="scree")`, `coniss.plot(ax=axes)`).
+- **Non-blocker items surfaced for Stage B5 / pre-landing PR #1:**
+  1. Sparse Cartesian variant cells (notably `pk.wa(..., validation="none")`, used in `wa`'s own doctest, plus several other valid non-default pairs) return `record.maturity == "experimental"` + `MaturityWarning` under `maturity_of()`'s exact-tuple lookup. Surfaced explicitly to Claude in Stage B5 for a call on whether to close key standard cells before tagging `v1.0.0`.
+  2. `recipes/analyses/expected.json` trips 6 false-positive `gitleaks` hits (`"key": "deduplicated_..."`); resolve before pushing PR #1.
+  3. Expand `.github/workflows/tests.yml` to cross-OS/Python matrix + offline minimal wheel check in PR #1, and replace sprint-scoped `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` with permanent `palaeokit 1.0.0` docs.
+
+## Active stage: B5 Read-Only Diff Audit (staged for Claude `Fable 5.2`)
+
+- **Audit workspace:** `~/claude/palaeokit-audit` (remote-free 2-commit clone: `HEAD~1` = `candidate-claude@fe8e090`, `HEAD` = B4 `53aecaa` with exact B4 diff + `output/ASSIGNMENT-B5.md`, `output/B4-VERIFIED-METRICS.md`, `output/B4-report.md`, `output/b4-diff.patch`, `output/CHARTER.md`, hardlinked read-only `resources/`).
+- **Deliverable:** `~/claude/palaeokit-audit/output/B5-audit.md` (`GO` or `FIX-FIRST`, `~800–1,200` words, strictly read-only).
+- **Next after B5:** If `GO` (or after any tiny surgical fix from `FIX-FIRST`), land onto `BWBrook/palaeo-agent` via history-preserving PR #1 with green cross-OS CI, gitleaks clean, permanent docs, `v1.0.0` tag + GitHub Release + Zenodo DOI, optional unprimed agent-adoption check, and compact cleanup of temporary workspaces via `scripts/archive-pilot-clones.sh --delete-sources`.
+
+## Archive — B2–B3 Independent Comparison (`work/frozen-B2`, `work/frozen-B3`)
 
 | Family | Model | B2 commit | `src/` LOC & Ops | No-R `pytest` (+15 legacy) | Uniform `2000×200` / `CONISS` / tree RSS | B3 Critique (`frozen-B3/`) |
 |---|---|---|---|---|---|---|
 | **OpenAI (Codex)** | `gpt-6.2-astra` | `2bf9fe3` | **`5,932`** (`26` files) · `66` (`13`/`53`) | **PASS** `452/452` (`21.4 s`) | `0.495 s` / `0.169 s` / **`194.5 MiB`** | Complete (`1,763` w) — votes **Claude**; caught 6 unique blockers |
 | **Anthropic (Claude)** | `Fable 5.2` | `fe8e090` | `13,134` (`48` files) · **`90`** (`63`/`27`, auto) | **PASS** `2,318` + `1 skip` (`27.2 s`) | `0.712 s` / `0.177 s` / `284.1 MiB` | Complete (`1,703` w) — votes **Claude**; audited own maturity loopholes |
 | **Google (Gemini)** | `Gemini 4 Carbon High` | `48fa17b` | `13,950` (`26` files) · `64` (`53`*/`11`) | **FAIL** `1 fail, 188 pass, 12 skip` | **`0.417 s`** / **`0.128 s`** / `326.1 MiB` | Complete (`1,572` w) — votes **Claude**; caught `raup_crick`, `.plot()`, `morphometrics.exact` |
-
-## Stage B3 Adjudication (all blockers independently live-reproduced on disk, 6 Dec 2026)
-
-### 1. Backbone verdict (unanimous 3-0)
-Adopt **`candidate-claude` (`fe8e090`)** as the sole Stage B4 backbone (programmatic oracle-driven maturity across `178` files / `16` R packages, `2,318` tests, `0.47 ms` lazy import, `902`-line Conventions Ledger, wheel-shipped 60-line guide, clean Cycle 2 permutation/calibration seams). **Codex (`2bf9fe3`)** is unanimous #2 (lean `5,932` LOC, lowest `194.5 MiB` RSS) but fails real-world WA/WA-PLS when held-out sites carry any site-unique rare taxon and lacks `strata` outside PERMANOVA. **Gemini (`48fa17b`)** is disqualified by live wrong-result bugs in `permdisp` (adds fitted means back into null, `p ≈ 0.5–0.9`), exact `anosim` (`p = 1.0`), `turnover_rates` (row-0 oldest assumption + wrong gap-filler), and `mat` (re-closes unmatched fossil taxa to 0 distance).
-
-### 2. Seven live-reproduced `[BLOCKER]` defects in `candidate-claude` fixed in B4
-1. **MCP `--root` bypass (`3/3` caught):** Plain string `"source": "/outside/file.csv"` bypasses `_pipeline.py`'s `{"$file": ...}` confinement and reads arbitrary host files; replay trusts record paths before digest checks.
-2. **Intake silent data corruption (`Codex` caught):** Nested measurement dict missing key silently becomes `0.0`; `np.ma.MaskedArray` masked `999` becomes count `999`; `2,048 × 2^52` overflows int64 to `-9223372036854775808`; direct `pk.Counts([[2.9, 3.1]], ...)` bypasses validation and rarefies as `total=5`.
-3. **Provenance/replay & JSON bugs (`Codex` caught):** Reversed dict column order (`{"a":..,"b":..}` vs `{"b":..,"a":..}`) yields identical `record.id`; `_compare([10^12], [10^12+1])` reports zero diffs via float cast; missing measurements emit invalid JSON `NaN`; deterministic calls draw random seeds (`record.id` drift).
-4. **Constrained ordination & CA (`Codex` + `Gemini` caught):** Exact `rda` returns `p = 0.0` (`0/24`); `3 × 2` exact-fit `cca` crashes with `ZeroDivisionError`; `ca` on proportional rows attributes `100%` explained variance to `4.33e-32` floating-point dust.
-5. **Warton `rma_groups` opposite-sign slopes (`Codex` + `Gemini` caught):** Slopes `[+1, -1]` silently yield `common_slope=+1.0, LR=0.0, p=1.0` (`warnings=[]`), while `method="major_axis"` triggers `0/0` `RuntimeWarning` and spins to `no_convergence`.
-6. **Calibration silent errors (`Codex` caught):** `wa` silently reverses gradient when labelled `env` has reversed sample order (`a` gets `30.0` instead of `10.0`); `wapls(..., components=2)` alters component-1 LOO RMSEP (`1.8384 → 1.5939`) when fold 2 is rank-deficient; `mat` LOO on `3 × 3` identity predicts all 3 held-out sites with zero shared taxa instead of abstaining.
-7. **Maturity-index loopholes (`3/3` caught):** `build_index.py` pools classes across options (`17/63` verified ops have single-class options), `morphometrics.exact.json` double-counts the R generator script, and `permdisp.r.json` uses custom base-R code instead of `vegan::permutest` while `conventions.md` still labels `permdisp` `cross-checked`.
-
-### 3. Targeted peer harvests & convention resolutions for B4
-- **From Codex:** Anderson (2006) / `vegan::permutest` within-group residual permutation default for `permdisp` (`(b+1)/(M+1)`); strict `ordered_design` refusal (`exchangeable=True` strict `bool` or `strata=`) across all free-permutation tests; Alroy sampling-corrected three-timer (`adjacent` `divDyn` default + `focal` PAST option) + bin `durations` scaling on all turnover rates; Marshall (1994) gap-quantile `range_ci(..., method="marshall")`; circular/$E_1=0$ EFA guards; Ripley's $K$ unsupported-radius refusal (`inf` fix) & Lomb–Scargle $n=4$ non-crash fix; unified CV loop in `_calibration.py`; `pdist` Bray–Curtis vectorisation to reduce RSS.
-- **From Gemini:** `raup_crick` observed pool $P_{\text{obs}}$ (fixes `0.833 → 0.073` empty-column collapse); EFA tracing-direction canonicalisation (preserving chirality while eliminating `d1` `+0.587 / -0.587` flip); opt-in `duplicate_ids="disambiguate"` on readers (`jurass.dat` Case 10); wiring `plot(kind="shepard"|"scree")` and multi-axis `coniss.plot(ax=...)`.
-- **Also included:** `small_sample: bool = True` option on `chao1` (PAST default, `False` matching `vegan`), calibration plot gap handling across withheld depths, `ContextVar` for `_SINKS`, and removal of dead `0.2` run bundles.
-
-## Active stage: B4 Hardening Sprint (staged for Codex `gpt-6.2-astra`)
-
-- **Integration workspace:** `~/codex/palaeokit-1.0` (fresh remote-free export of `candidate-claude@fe8e090` + hardlinked read-only `resources/` + `output/CHARTER.md` + `output/ASSIGNMENT-B4.md`)
-- **Next after B4:** Independent adviser verification of Codex's B4 commit → short read-only **B5 (`GO / FIX-FIRST`) diff audit** by Claude (`Fable 5.2`) in fresh `~/claude/palaeokit-audit` → history-preserving PR onto `BWBrook/palaeo-agent` (`v1.0.0`, CI green, Zenodo DOI, pilot archive cleanup).
