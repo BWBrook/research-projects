@@ -1,19 +1,23 @@
 <!-- project-meta
 track: Track B (Project rebase)
 repo: BWBrook/palaeokit
-status: Cycle 2 (v1.1.0 Core Analytical Parity) Stage B2 staged — B1 frozen across 3 families, Charter locked (charter-cycle2.md), 3 genuine v1.0.0 replay bundles & ASSIGNMENT-B2.md staged in ~/{codex,claude,gemini}/palaeokit-1.1; 6-cycle roadmap tracked in roadmap.md
-updated: 2026-12-06
+status: Cycle 2 (v1.1.0 Core Analytical Parity) Stage B3 staged — all 3 B2 exports verified R-free (Codex c21e900 156 ops / 4/4 replay / 385 KB wheel; Claude 6f51e02 155 ops / 4,815 tests / GPL-2 dca; Gemini ae27668 156 ops / sqs replay regression); read-only b3-packet staged across all 3 clones
+updated: 2026-12-07
 -->
 
-# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` — Stage B2 Staged)
+# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` — Stage B3 Staged)
 
-Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is released and archived (`BWBrook/palaeokit@ad2306b`, Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)). Cycle 2 (`v1.1.0` — Core Analytical Parity) Stage B1 is complete and frozen across all three families (zero isolation violations); the Cycle 2 Charter ([charter-cycle2.md](charter-cycle2.md), `palaeokit-1.1-charter-2026-12-06`) and durable 6-cycle roadmap ([roadmap.md](roadmap.md)) are locked. Identical `output/CHARTER.md` (`sha256: 6c60a0b2...`), `output/ASSIGNMENT-B2.md` (`sha256: 0af20963...`), and three genuine frozen `v1.0.0` replay bundles (`output/v1.0.0-bundles/`) are staged across `~/{codex,claude,gemini}/palaeokit-1.1` ready for independent Stage B2 execution.**
+Updated: 7 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is released and archived (`BWBrook/palaeokit@ad2306b`, Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)). Cycle 2 (`v1.1.0` — Core Analytical Parity) Stage B2 is complete, frozen as clean `git archive` exports, and independently verified R-free across all three candidates (`codex@c21e900`, `claude@6f51e02`, `gemini@ae27668`). Self-contained read-only `output/b3-packet/` (`CHARTER.md`, `VERIFIED-METRICS.md`, and all three frozen exports + `B2-report.md`) and identical `output/ASSIGNMENT-B3.md` (`sha256: a4c709a8...`) are staged across `~/{codex,claude,gemini}/palaeokit-1.1` ready for fresh-session Stage B3 cross-critique.**
 
 - **Track:** B — Strictly additive minor-version extension on locked `v1.0.0` foundation (Cycle 2 of 6; see [roadmap.md](roadmap.md))
-- **Active stage:** **Cycle 2 (`v1.1.0`), Round B2 (Autonomous Execution)** — awaiting Codex, Claude, and Gemini local `main` commits & `output/B2-report.md`
-- **Cycle 2 Charter & Roadmap:** [charter-cycle2.md](charter-cycle2.md) (`palaeokit-1.1-charter-2026-12-06`, ~56 cohesive new ops + targeted upgrades + 35 `v1.0.0` variant closures) · [roadmap.md](roadmap.md) (durable 6-cycle roadmap `v1.0.0 → v1.5.0` & PyPI)
-- **Cycle 2 curated baseline:** `32673ef67c6e8bc1f6beed628fe882b2b261aabb` (`32673ef`, `763` manifest files exported from `BWBrook/palaeokit@ad2306b`, zero `docs/correspondence/`, read-only `resources/` linked from `~/shared/palaeo-agent`)
-- **Cycle 2 frozen B1 & staged B2:** `work/cycle2/frozen-B1/{codex,claude,gemini}-B1-conception.md` · `work/cycle2/v1.0.0-bundles/{seeded-lineage,landmarks-2d,maturity-upgrade}` · `work/cycle2/ASSIGNMENT-B2.md` (`sha256: 0af20963...`)
+- **Active stage:** **Cycle 2 (`v1.1.0`), Round B3 (Fresh-Session Independent Cross-Critique)** — awaiting Codex, Claude, and Gemini `output/B3-critique.md`
+- **Cycle 2 Charter & Roadmap:** [charter-cycle2.md](charter-cycle2.md) (`palaeokit-1.1-charter-2026-12-06`) · [roadmap.md](roadmap.md) (durable 6-cycle roadmap `v1.0.0 → v1.5.0` & PyPI)
+- **Cycle 2 curated baseline:** `32673ef67c6e8bc1f6beed628fe882b2b261aabb` (`32673ef`, `763` manifest files exported from `BWBrook/palaeokit@ad2306b`)
+- **Cycle 2 B2 frozen candidates & verified metrics:**
+  - **Codex (`c21e900`):** `156` ops (`114 verified / 42 cross-checked / 0 exp`), `66/66` new ops, `3,218` no-R pytest (`30.94 s`), `182/182` strict full-17 doctests+recipes, **`4/4`** `v1.0.0` replays `ok=True` (incl. `stochastic-mc`), wheel `384,821 B` / sdist `398,776 B`, cold import `7.76 ms`, peak RSS `265.5 MiB`, `8/8` discovery, **clean-room MIT `_dca.py`** (`139` LOC).
+  - **Claude (`6f51e02`):** `155` ops (`119 verified / 36 cross-checked / 0 exp`), `65/66` (omits `cla`, `solow`, +13 sub-options), **`4,815`** no-R pytest (`36.69 s`, `2,768` oracle cases / `67` R pkgs), `181/181` strict full-17 doctests+recipes, **`4/4`** `v1.0.0` replays `ok=True`, wheel `453,138 B` / sdist `516,234 B`, cold import `8.48 ms`, peak RSS `262.0 MiB`, `7/8` discovery (missed `survival`), **GPL-2 port `_dca.py` flagged**.
+  - **Gemini (`ae27668`):** `156` ops (`102 verified / 54 cross-checked / 0 exp`), `66/66` new ops, `3,239` no-R pytest (`32.25 s`), `182` strict full-17 (+3 warnings), **`3/4`** `v1.0.0` replays (**failed `stochastic-mc` `sqs` by `0.30`**), wheel `441,776 B` / sdist `453,353 B`, cold import `9.15 ms`, peak RSS `300.5 MiB` (**26× slower `diversity()`**), `8/8` discovery, clean-room MIT DCA.
+- **Cycle 2 B3 staged artifacts:** `work/cycle2/VERIFIED-METRICS.md` (`sha256: debb2a11...`) · `work/cycle2/ASSIGNMENT-B3.md` (`sha256: a4c709a8...`) · `work/cycle2/b3-packet/`
 - **Lead scientist:** Barry W. Brook
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientist sessions)
 - **Repository:** [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit) (public GitHub, renamed from `BWBrook/palaeo-agent`; MIT code / CC BY-SA 4.0 docs)
