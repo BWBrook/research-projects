@@ -7,7 +7,7 @@ updated: 2026-12-06
 
 # Current state — `palaeokit` (Track B, Cycle 1 Complete — `v1.0.0` Released)
 
-Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit 1.0.0`) is complete, released, and archived. PR #1 merged cleanly onto `main` (`8d43ca6`, `8/8` cross-OS CI green), the GitHub repository was renamed to [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit), `v1.0.0` (`ad2306b`) is tagged with a GitHub Release and published Zenodo DOI ([`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)), the local checkout is renamed to `~/work/palaeokit`, and all five temporary pilot workspaces (`1.14 GB`) have been packed into a verified `96 MB` archive and removed. PyPI publication is intentionally held until Cycle 2+ beyond-PAST cycles are finished.**
+Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit 1.0.0`) is complete, released, and archived. PR #1 merged cleanly onto `main` (`8d43ca6`, `8/8` cross-OS CI green), the GitHub repository was renamed to [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit), `v1.0.0` (`ad2306b`, CI Run `47588644295` `success`) is tagged with a GitHub Release and published Zenodo DOI ([`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)), the local checkout is renamed to `~/work/palaeokit`, and all five temporary pilot workspaces (`1.14 GiB` live) have been deduplicated against `BWBrook/palaeokit` into a `1.3 MB` lossless archive (total `work/` pruned from `195 MB` to `1.7 MB`) and removed. PyPI publication is intentionally held until Cycle 2+ beyond-PAST cycles are finished.**
 
 - **Track:** B — Project rebase & completion (Cycle 1 complete; Cycle 2+ ready when triggered)
 - **Lead scientist:** Barry W. Brook
@@ -18,7 +18,7 @@ Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit 1.0.0`) is com
 - **Zenodo archive:** [`https://zenodo.org/record/24880732`](https://zenodo.org/record/24880732) — Version DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732) · Concept DOI [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731) (recorded in `CITATION.cff` and `README.md`)
 - **PyPI status:** Held until Cycle 2+ cycles finish (`palaeokit` name confirmed available on 6 Dec 2026)
 - **Pre-rationalisation legacy archive tag:** `archive-sprint15-pre-rebase` @ `e4092e02f329d3c4e33a04285d7ad77af0aaa788` (preserved intact along with Sprint 1–15 `docs/correspondence/`)
-- **Pilot workspace archive:** `work/palaeokit-cycle1-pilot-archive.zip` (`96 MB`, integrity verified via `unzip -tq`; all 5 temporary clones deleted; read-only third-party PAST reference pool retained at `~/shared/palaeo-agent` for Cycle 2)
+- **Pilot workspace archive:** `work/palaeokit-cycle1-pilot-archive.zip` (`1.3 MB`, deduplicated via `scripts/archive-pilot-clones.sh --base-repo ~/work/palaeokit`: `620` unique Git objects packed, `952` upstream objects subtracted, plus `RESTORE.sh`, `29` scientist `output/` reports, and `30` adviser records; verified via `unzip -tq` and round-trip `git fsck --full --strict` across all `6,228` restored objects; all 5 temporary clones and `113 MB` of regenerable `work/` staging trees deleted so `work/` totals `1.7 MB`; read-only PAST 5.4 reference pool retained at `~/shared/palaeo-agent` (`9.3 MB`, mostly `past5manual.pdf`) for Cycle 2)
 - **Brief & Active Charter:** [brief.md](brief.md) · [charter.md](charter.md) (`palaeokit-1.0-charter-2026-12-05`)
 
 ## Cycle 1 Delivered Product (`palaeokit 1.0.0`)
@@ -49,4 +49,4 @@ Explicitly deferred beyond Cycle 1 (`v1.0.0`) and ready for a Cycle 2 Track B/C 
 | **B3 Cross-Critique** | Codex / Claude / Gemini | Unanimous `3–0` Claude backbone (`fe8e090`); 7 blockers live-reproduced | `work/frozen-B3/` |
 | **B4 Hardening** | Codex (`gpt-6.2-astra`, `53aecaa`) | All 7 blockers + 9 harvests passed; `-4,884` net lines; `264.6 MiB` tree RSS | `work/frozen-B4/` · `B4-VERIFIED-METRICS.md` |
 | **B5 Diff Audit** | Claude (`Fable 5.2`) | **`Verdict: GO`**; 2 non-kernel conditions (I1, I2) closed in PR #1 | `work/frozen-B5/` |
-| **PR #1, Rename & Release** | Adviser (`Gemini 4 Neon`) | `8/8` cross-OS CI green; merged (`8d43ca6`); renamed `BWBrook/palaeokit`; tagged `v1.0.0` (`ad2306b`); published Zenodo DOI `10.5281/zenodo.24880732`; pilot clones archived (`96 MB`) & removed | `work/palaeokit-cycle1-pilot-archive.zip` |
+| **PR #1, Rename & Release** | Adviser (`Gemini 4 Neon`) | `8/8` cross-OS CI green; merged (`8d43ca6`); renamed `BWBrook/palaeokit`; tagged `v1.0.0` (`ad2306b`, CI `47588644295` green); published Zenodo DOI `10.5281/zenodo.24880732`; pilot clones deduplicated (`1.14 GiB → 1.3 MB` lossless zip) & staging pruned (`195 MB → 1.7 MB`) | `work/palaeokit-cycle1-pilot-archive.zip` |
