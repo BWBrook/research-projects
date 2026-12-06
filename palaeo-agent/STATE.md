@@ -1,25 +1,28 @@
 <!-- project-meta
 track: Track B (Project rebase)
 repo: BWBrook/palaeokit
-status: Cycle 1 complete — v1.0.0 released on BWBrook/palaeokit (Zenodo DOI 10.5281/zenodo.24880732, 8/8 CI green, pilot clones archived & cleaned); PyPI held for post-Cycle-2
+status: Cycle 2 (v1.1.0 Core Analytical Parity) Stage B1 staged — isolated clones at 32673ef (from v1.0.0 @ ad2306b); Cycle 1 v1.0.0 released (Zenodo DOI 10.5281/zenodo.24880732); 6-cycle roadmap locked through v1.5.0 PyPI
 updated: 2026-12-06
 -->
 
-# Current state — `palaeokit` (Track B, Cycle 1 Complete — `v1.0.0` Released)
+# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` — Stage B1 Staged)
 
-Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit 1.0.0`) is complete, released, and archived. PR #1 merged cleanly onto `main` (`8d43ca6`, `8/8` cross-OS CI green), the GitHub repository was renamed to [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit), `v1.0.0` (`ad2306b`, CI Run `47588644295` `success`) is tagged with a GitHub Release and published Zenodo DOI ([`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)), the local checkout is renamed to `~/work/palaeokit`, and all five temporary pilot workspaces (`1.14 GiB` live) have been deduplicated against `BWBrook/palaeokit` into a `1.3 MB` lossless archive (total `work/` pruned from `195 MB` to `1.7 MB`) and removed. PyPI publication is intentionally held until Cycle 2+ beyond-PAST cycles are finished.**
+Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is released and archived (`BWBrook/palaeokit@ad2306b`, Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)). Following a three-way capability audit of `v1.0.0` against PAST 5.4 (Oct 2026, 321-page manual) and Hammer & Harper (2024, 2nd Ed., 14 chapters / 111 sections), the lead scientist locked a 6-cycle additive roadmap (`v1.0 → v1.5`) and authorised Cycle 2 (`v1.1.0` — Core Analytical Parity). Curated single-commit baseline `32673ef` and isolated remote-free clones (`~/{codex,claude,gemini}/palaeokit-1.1`) are built with identical `output/ASSIGNMENT-B1.md` (`sha256: af68a9de...`) ready for independent Stage B1 launch.**
 
-- **Track:** B — Project rebase & completion (Cycle 1 complete; Cycle 2+ ready when triggered)
+- **Track:** B — Additive minor-version extension on locked `v1.0.0` foundation (Cycle 2 of 6)
+- **Active stage:** **Cycle 2 (`v1.1.0`), Round B1 (Extension Design & Conception)** — awaiting Codex, Claude, and Gemini `output/B1-conception.md`
+- **Cycle 2 curated baseline:** `32673ef67c6e8bc1f6beed628fe882b2b261aabb` (`32673ef`, `763` manifest files exported from `BWBrook/palaeokit@ad2306b`, zero `docs/correspondence/`, read-only `resources/` linked from `~/shared/palaeo-agent`)
+- **Cycle 2 input packet & B1 brief:** `work/cycle2/INPUT.md` (`palaeokit-cycle2-input-2026-12-06`) · `work/cycle2/ASSIGNMENT-B1.md` (`sha256: af68a9dea9f81cae42c6fa49be534bd5c3e73fe22c226260e372bf085f55c8ce`)
 - **Lead scientist:** Barry W. Brook
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientist sessions)
 - **Repository:** [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit) (public GitHub, renamed from `BWBrook/palaeo-agent`; MIT code / CC BY-SA 4.0 docs)
-- **Release tag & commit:** **`v1.0.0`** @ `ad2306b58dd40454bffc4353030285a0f2415b40` (`ad2306b`, following PR #1 merge `8d43ca6` with CI Run `47586987301` & `main` Run `47587364865` `8/8` `success`)
+- **Latest shipped release:** **`v1.0.0`** @ `ad2306b58dd40454bffc4353030285a0f2415b40` (`ad2306b`, CI Run `47588644295` `success`; PR #1 merge `8d43ca6`, CI `47586987301` & `47587364865` `8/8` `success`)
 - **GitHub Release:** [`v1.0.0`](https://github.com/BWBrook/palaeokit/releases/tag/v1.0.0) (wheel `palaeokit-1.0.0-py3-none-any.whl` + sdist `palaeokit-1.0.0.tar.gz` attached)
-- **Zenodo archive:** [`https://zenodo.org/record/24880732`](https://zenodo.org/record/24880732) — Version DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732) · Concept DOI [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731) (recorded in `CITATION.cff` and `README.md`)
-- **PyPI status:** Held until Cycle 2+ cycles finish (`palaeokit` name confirmed available on 6 Dec 2026)
+- **Zenodo archive:** [`https://zenodo.org/record/24880732`](https://zenodo.org/record/24880732) — Version DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732) · Concept DOI [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731)
+- **PyPI status:** Held until Cycle 6 (`v1.5.0`) completes (`palaeokit` name confirmed available on 6 Dec 2026)
 - **Pre-rationalisation legacy archive tag:** `archive-sprint15-pre-rebase` @ `e4092e02f329d3c4e33a04285d7ad77af0aaa788` (preserved intact along with Sprint 1–15 `docs/correspondence/`)
-- **Pilot workspace archive:** `work/palaeokit-cycle1-pilot-archive.zip` (`1.3 MB`, deduplicated via `scripts/archive-pilot-clones.sh --base-repo ~/work/palaeokit`: `620` unique Git objects packed, `952` upstream objects subtracted, plus `RESTORE.sh`, `29` scientist `output/` reports, and `30` adviser records; verified via `unzip -tq` and round-trip `git fsck --full --strict` across all `6,228` restored objects; all 5 temporary clones and `113 MB` of regenerable `work/` staging trees deleted so `work/` totals `1.7 MB`; read-only PAST 5.4 reference pool retained at `~/shared/palaeo-agent` (`9.3 MB`, mostly `past5manual.pdf`) for Cycle 2)
-- **Brief & Active Charter:** [brief.md](brief.md) · [charter.md](charter.md) (`palaeokit-1.0-charter-2026-12-05`)
+- **Cycle 1 pilot archive:** `work/palaeokit-cycle1-pilot-archive.zip` (`1.3 MB`, deduplicated via `scripts/archive-pilot-clones.sh --base-repo ~/work/palaeokit`: `620` unique Git objects packed, `952` upstream objects subtracted, verified via `unzip -tq` and round-trip `git fsck --full --strict` across `6,228` objects; all 5 Cycle 1 clones and `113 MB` of staging pruned so Cycle 1 `work/` records total `1.7 MB`; read-only PAST 5.4 reference pool retained at `~/shared/palaeo-agent`, `9.3 MB`)
+- **Cycle 1 Brief & Charter:** [brief.md](brief.md) · [charter.md](charter.md) (`palaeokit-1.0-charter-2026-12-05`)
 
 ## Cycle 1 Delivered Product (`palaeokit 1.0.0`)
 
@@ -30,14 +33,20 @@ Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit 1.0.0`) is com
   - Wheel **`262,183 B`** / sdist **`278,075 B`** (`< 500 KB`); isolated minimal venv resolves strictly `['numpy', 'palaeokit', 'scipy']`; cold import `5.44 ms`.
   - GitHub Actions CI (`47586987301`, `47587364865`): **`8 / 8` passed** (`ubuntu`/`macos`/`windows` × Python `3.11`/`3.12`, `Minimal wheel isolation`, `Full 17-dataset suite`); `gitleaks` clean (`0` leaks).
 
-## Cycle 2+ Seams (Next When Triggered)
+## Locked 6-Cycle Roadmap (Adopted 6 December 2026)
 
-Explicitly deferred beyond Cycle 1 (`v1.0.0`) and ready for a Cycle 2 Track B/C Charter when Barry decides to move beyond PAST parity:
-- Age-model ensemble propagation (uncertain depth–age arrays propagated through ranges, turnover, time series, and reconstructions)
-- Spatially/temporally blocked (`h`-block) transfer-function cross-validation & random-TF significance tests (`MAT`/`WA`/`WA-PLS`)
-- General restricted/serial/cyclic permutation schemes beyond `strata` blocks (leveraging `_permute.py`)
-- Coverage-based extrapolation & iNEXT-class curves; cached/live PBDB & Neotoma v2 data clients; selected specialist methods if demanded (e.g. DCA, radiocarbon calibration)
-- Optional unprimed agent-adoption check (fresh session solving a palaeontology problem using `palaeokit 1.0.0`) and PyPI publish once planned cycles conclude.
+All Cycles 2–6 are strictly additive extensions on top of the locked `v1.0.0` foundation (`numpy` + `scipy` core, zero R runtime, zero `experimental` public defaults):
+
+| Cycle | Target Version | Focus | Scope |
+|---|---|---|---|
+| **1** | `v1.0.0` | **Released** | Core 90-op PAST-class spine, semantic containers, guardrails, provenance/replay |
+| **2** | **`v1.1.0`** | **Active — Core Analytical Parity** | Single-table / single-section PAST 5.4 + H&H (2024) parity across all 8 domains + lightweight `Tree`/Newick/PCMs (`pic`, `pgls`, `phylo_rma`, `neighbor_joining`) + close 35 uncovered `v1.0.0` variant tuples |
+| **3** | `v1.2.0` | **Specialist Engines Parity** | Cladistics/Parsimony (PAST Case 6) + stratigraphic congruence; Multi-section biostratigraphy (Unitary Associations [Case 14], RASC/CASC, CONOP, Graphic Correlation, AEO); Advanced time-series/models (ARMA + intervention, transdimensional MCMC changepoints, WWZ, Walsh, point-event tests, CABFAC + REGRESS, GRADISTAT, spirals, Gaussian species packing, 2D sliding semilandmarks) |
+| **4** | `v1.3.0` | **UX & Visualization** | Dedicated UX revision + H&H Ch. 3 visualization expansions (violin, Q–Q/PPCC, ternary + 2D KDE, ordination hulls/ellipses/MST overlays, relay & lithology panels) |
+| **5** | `v1.4.0` | **Beyond PAST** | Radiocarbon calibration (`IntCal20`/`SHCal20`/`Marine20` + $\Delta R$ + HPD), Bayesian & MC age–depth models + ensemble propagation, $h$-block CV & random-TF tests, restricted/serial/cyclic permutations beyond `strata`, iNEXT/$4H$ extrapolation, live/cached PBDB & Neotoma v2 API clients |
+| **6** | `v1.5.0` | **ML, Manifolds, Geostats & PyPI** | KNN, Naïve Bayes, CART, Random Forest; ISOMAP, Spectral embedding, UMAP, DBSCAN; Variograms, IDW/RBF/Ordinary Kriging, 2D KDE, point alignments; **PyPI publication** |
+
+*(Permanently out of scope: micro-CT/mesh/FEA/CFD [H&H Ch. 8], deep NNs/CNNs [§6.20], MrBayes/BEAST [§14.8], GUI chrome, geodesy, Laskar ephemeris.)*
 
 ## Archive — Track B Cycle 1 Round History
 
