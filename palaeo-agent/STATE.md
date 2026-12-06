@@ -1,18 +1,19 @@
 <!-- project-meta
 track: Track B (Project rebase)
 repo: BWBrook/palaeokit
-status: Cycle 2 (v1.1.0 Core Analytical Parity) Stage B1 staged — isolated clones at 32673ef (from v1.0.0 @ ad2306b); Cycle 1 v1.0.0 released (Zenodo DOI 10.5281/zenodo.24880732); 6-cycle roadmap locked through v1.5.0 PyPI
+status: Cycle 2 (v1.1.0 Core Analytical Parity) Stage B2 staged — B1 frozen across 3 families, Charter locked (charter-cycle2.md), 3 genuine v1.0.0 replay bundles & ASSIGNMENT-B2.md staged in ~/{codex,claude,gemini}/palaeokit-1.1; 6-cycle roadmap tracked in roadmap.md
 updated: 2026-12-06
 -->
 
-# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` — Stage B1 Staged)
+# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` — Stage B2 Staged)
 
-Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is released and archived (`BWBrook/palaeokit@ad2306b`, Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)). Following a three-way capability audit of `v1.0.0` against PAST 5.4 (Oct 2026, 321-page manual) and Hammer & Harper (2024, 2nd Ed., 14 chapters / 111 sections), the lead scientist locked a 6-cycle additive roadmap (`v1.0 → v1.5`) and authorised Cycle 2 (`v1.1.0` — Core Analytical Parity). Curated single-commit baseline `32673ef` and isolated remote-free clones (`~/{codex,claude,gemini}/palaeokit-1.1`) are built with identical `output/ASSIGNMENT-B1.md` (`sha256: af68a9de...`) ready for independent Stage B1 launch.**
+Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is released and archived (`BWBrook/palaeokit@ad2306b`, Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)). Cycle 2 (`v1.1.0` — Core Analytical Parity) Stage B1 is complete and frozen across all three families (zero isolation violations); the Cycle 2 Charter ([charter-cycle2.md](charter-cycle2.md), `palaeokit-1.1-charter-2026-12-06`) and durable 6-cycle roadmap ([roadmap.md](roadmap.md)) are locked. Identical `output/CHARTER.md` (`sha256: 6c60a0b2...`), `output/ASSIGNMENT-B2.md` (`sha256: 0af20963...`), and three genuine frozen `v1.0.0` replay bundles (`output/v1.0.0-bundles/`) are staged across `~/{codex,claude,gemini}/palaeokit-1.1` ready for independent Stage B2 execution.**
 
-- **Track:** B — Additive minor-version extension on locked `v1.0.0` foundation (Cycle 2 of 6)
-- **Active stage:** **Cycle 2 (`v1.1.0`), Round B1 (Extension Design & Conception)** — awaiting Codex, Claude, and Gemini `output/B1-conception.md`
+- **Track:** B — Strictly additive minor-version extension on locked `v1.0.0` foundation (Cycle 2 of 6; see [roadmap.md](roadmap.md))
+- **Active stage:** **Cycle 2 (`v1.1.0`), Round B2 (Autonomous Execution)** — awaiting Codex, Claude, and Gemini local `main` commits & `output/B2-report.md`
+- **Cycle 2 Charter & Roadmap:** [charter-cycle2.md](charter-cycle2.md) (`palaeokit-1.1-charter-2026-12-06`, ~56 cohesive new ops + targeted upgrades + 35 `v1.0.0` variant closures) · [roadmap.md](roadmap.md) (durable 6-cycle roadmap `v1.0.0 → v1.5.0` & PyPI)
 - **Cycle 2 curated baseline:** `32673ef67c6e8bc1f6beed628fe882b2b261aabb` (`32673ef`, `763` manifest files exported from `BWBrook/palaeokit@ad2306b`, zero `docs/correspondence/`, read-only `resources/` linked from `~/shared/palaeo-agent`)
-- **Cycle 2 input packet & B1 brief:** `work/cycle2/INPUT.md` (`palaeokit-cycle2-input-2026-12-06`) · `work/cycle2/ASSIGNMENT-B1.md` (`sha256: af68a9dea9f81cae42c6fa49be534bd5c3e73fe22c226260e372bf085f55c8ce`)
+- **Cycle 2 frozen B1 & staged B2:** `work/cycle2/frozen-B1/{codex,claude,gemini}-B1-conception.md` · `work/cycle2/v1.0.0-bundles/{seeded-lineage,landmarks-2d,maturity-upgrade}` · `work/cycle2/ASSIGNMENT-B2.md` (`sha256: 0af20963...`)
 - **Lead scientist:** Barry W. Brook
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientist sessions)
 - **Repository:** [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit) (public GitHub, renamed from `BWBrook/palaeo-agent`; MIT code / CC BY-SA 4.0 docs)
@@ -35,7 +36,7 @@ Updated: 6 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is re
 
 ## Locked 6-Cycle Roadmap (Adopted 6 December 2026)
 
-All Cycles 2–6 are strictly additive extensions on top of the locked `v1.0.0` foundation (`numpy` + `scipy` core, zero R runtime, zero `experimental` public defaults):
+Full durable roadmap and Cycle 3–6 backlog are tracked in **[roadmap.md](roadmap.md)**. Summary:
 
 | Cycle | Target Version | Focus | Scope |
 |---|---|---|---|
