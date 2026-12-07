@@ -27,4 +27,4 @@ Updated: 4 December 2026, Australia/Hobart. **Latest release is `v2.4.0` (Ergono
 
 ## Upcoming horizon
 
-- **`v2.5/` (real-world policy stress test):** Tasmanian Maugean skate (*Zearaja maugeana*) conservation PVA (Macquarie Harbour population zones + Bathurst Harbour coastal route, environmental/hypoxia dynamics, mortality, headstarting, genetics, and monitoring) — learning and extending OpenPVA by doing once the `v2.4` authoring toolkit is in hand.
+- **`v2.5/` (real-world policy stress test — driven by [`BWBrook/maugean-skate-pva`](https://github.com/BWBrook/maugean-skate-pva)):** Public-data Tasmanian Maugean skate (*Zearaja maugeana*) conservation PVA scaffolded on 7 Dec 2026 in its own dedicated repository (`archive/` gitignored; Phase 1 archive ingestion & 2023–2026 literature refresh → Phase 2 Astra/Fable review → Phase 3 `OpenPVA v2.4.0` modelling-by-doing feeding empirically verified generalisable features via `docs/openpva-v2.5-backlog.md` into `OpenPVA v2.5.0`).
