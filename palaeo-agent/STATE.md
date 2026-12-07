@@ -1,16 +1,18 @@
 <!-- project-meta
 track: Track B (Project rebase)
 repo: BWBrook/palaeokit
-status: Cycle 2 (v1.1.0 Core Analytical Parity) Stage B3 staged — all 3 B2 exports verified R-free (Codex c21e900 156 ops / 4/4 replay / 385 KB wheel; Claude 6f51e02 155 ops / 4,815 tests / GPL-2 dca; Gemini ae27668 156 ops / sqs replay regression); read-only b3-packet staged across all 3 clones
+status: Cycle 2 (v1.1.0 Core Analytical Parity) Stage B3 complete & reconciled — unanimous 3-0 Codex (c21e900) backbone with 6 live-reproduced blockers + CRAN oracle harvest checklist; awaiting lead-scientist sign-off to stage B4 (Codex builder) + B5 (Claude auditor)
 updated: 2026-12-07
 -->
 
-# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` — Stage B3 Staged)
+# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` — Stage B3 Reconciled, Ready for B4)
 
-Updated: 7 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is released and archived (`BWBrook/palaeokit@ad2306b`, Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)). Cycle 2 (`v1.1.0` — Core Analytical Parity) Stage B2 is complete, frozen as clean `git archive` exports, and independently verified R-free across all three candidates (`codex@c21e900`, `claude@6f51e02`, `gemini@ae27668`). Self-contained read-only `output/b3-packet/` (`CHARTER.md`, `VERIFIED-METRICS.md`, and all three frozen exports + `B2-report.md`) and identical `output/ASSIGNMENT-B3.md` (`sha256: a4c709a8...`) are staged across `~/{codex,claude,gemini}/palaeokit-1.1` ready for fresh-session Stage B3 cross-critique.**
+Updated: 7 December 2026, Australia/Hobart. **Cycle 1 (`palaeokit v1.0.0`) is released and archived (`BWBrook/palaeokit@ad2306b`, Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)). Cycle 2 (`v1.1.0` — Core Analytical Parity) fresh-session Stage B3 cross-critique is complete and frozen (`0` dirty files across all three clones). All three families converged unanimously (`3–0`) on `candidate-codex` (`c21e900`) as the B4 backbone—conditional on fixing 6 adviser-reproduced `[BLOCKER]` items (`sqs(exclude_dominant=True)`, `glm` scale-dependent IRLS/SEs/Poisson separation, `mixture` EM, `shape_regression` tangent coords, clean-room MIT `dca` without `decorana.f` quirks, and replacing Codex's PRNG `"exact"` / base-R echo oracles with Claude's committed CRAN R-package oracles) plus 11 verified `[IMPORTANT]` fixes/harvests. Awaiting Barry's sign-off to stage B4 (Codex builder) → B5 (Claude read-only diff auditor).**
 
 - **Track:** B — Strictly additive minor-version extension on locked `v1.0.0` foundation (Cycle 2 of 6; see [roadmap.md](roadmap.md))
-- **Active stage:** **Cycle 2 (`v1.1.0`), Round B3 (Fresh-Session Independent Cross-Critique)** — awaiting Codex, Claude, and Gemini `output/B3-critique.md`
+- **Active stage:** **Cycle 2 (`v1.1.0`), Round B3 Reconciled → Ready for Stage B4 Hardening**
+- **B3 Adjudication (`3–0` unanimous):** **`candidate-codex` (`c21e900`)** backbone + targeted harvests from `claude@6f51e02` (CRAN R-package oracles, `@operation(unreachable=..., text=...)`, `Tree` API, `test_oracle_sources.py`, `test_discovery.py`, scaling workloads) and `gemini@ae27668` (clean-room `downweight`, 10-tuple `dplR::redfit` oracle); explicitly excluding Claude's GPL-2 `_dca.py` / `pam.c` tie-breaker and Gemini's monolith modules / broken `sqs` & `dca`.
+- **Cycle 2 frozen B3 & reproducers:** `work/cycle2/frozen-B3/{codex,claude,gemini}-B3-critique.md` · `work/cycle2/frozen-B3/adviser-reproducers.json`
 - **Cycle 2 Charter & Roadmap:** [charter-cycle2.md](charter-cycle2.md) (`palaeokit-1.1-charter-2026-12-06`) · [roadmap.md](roadmap.md) (durable 6-cycle roadmap `v1.0.0 → v1.5.0` & PyPI)
 - **Cycle 2 curated baseline:** `32673ef67c6e8bc1f6beed628fe882b2b261aabb` (`32673ef`, `763` manifest files exported from `BWBrook/palaeokit@ad2306b`)
 - **Cycle 2 B2 frozen candidates & verified metrics:**
