@@ -14,7 +14,7 @@ Keeping project logs here rather than inside `research-advisor` leaves the frame
 | [`lantern/`](lantern/STATE.md) | Track D (D-Rebase pilot) | [`BWBrook/lantern`](https://github.com/BWBrook/lantern) | 2026-11-27 | Stage D2 complete and independently verified across all three frozen builds; ready for Founder hands-on playtest… |
 | [`openpva/`](openpva/STATE.md) | Track B (v2.0–v2.4 cycles) | [`BWBrook/OpenPVA`](https://github.com/BWBrook/OpenPVA) | 2026-12-04 | Released — v2.4.0 on GitHub, Pages & Zenodo (24822173); v2.5 Maugean skate next; CRAN 2.1.1 in review |
 | [`palaeo-agent/`](palaeo-agent/STATE.md) | Track B (Project rebase) | [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit) | 2026-12-07 | Cycle 2 (v1.1.0 Core Analytical Parity) Stage B4.1 remediation (Codex bb7d0f7) independently verified clean R-free… |
-| [`rc-dates/`](rc-dates/STATE.md) | Track A (Manuscript rescue) | [`BWBrook/rc-dates`](https://github.com/BWBrook/rc-dates) | 2026-11-24 | Active — A3 — Fresh Gemini 4 Neon primary writer… |
+| [`rc-dates/`](rc-dates/STATE.md) | Track A (Manuscript rescue) | [`BWBrook/rc-dates`](https://github.com/BWBrook/rc-dates) | 2026-12-08 | Active — A3 — Fresh Gemini 4 Neon primary writer + independent `sci-edit` pass; open in `scrivmark` for Barry's review |
 <!-- PROJECTS-TABLE:END -->
 
 The table above is maintained deterministically by [`scripts/update-readme.py`](scripts/update-readme.py) and refreshed automatically by GitHub Actions whenever any `STATE.md` changes on `main`. Each top-level `<slug>/STATE.md` may include an optional `<!-- project-meta ... -->` comment (`track`, `repo`, `status`, `updated`) to control its table row explicitly; otherwise the script reads the standard `STATE.md` header.
