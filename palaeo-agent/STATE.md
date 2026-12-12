@@ -1,16 +1,16 @@
 <!-- project-meta
 track: Track B (Project rebase)
 repo: BWBrook/palaeokit
-status: Cycle 2 (palaeokit v1.1.0 Core Analytical Parity) RELEASED & ARCHIVED (BWBrook/palaeokit@57c1404, PR #2 merged 2bda013, 8/8 CI green, Zenodo DOI 10.5281/zenodo.25121136, 3.0 MB deduplicated pilot archive); ready for Cycle 3 (v1.2.0 Specialist Engines Parity)
+status: Cycle 3 (palaeokit v1.2.0 Specialist Engines Parity) Stage B1 staged (curated baseline 8ba2fb3 from BWBrook/palaeokit@v1.1.0 [57c1404]; 3 isolated remote-free clones at ~/{codex,claude,gemini}/palaeokit-1.2 ready for independent conception)
 updated: 2026-12-12
 -->
 
-# Current state — `palaeokit` (Track B, Cycle 2 `v1.1.0` Released & Archived)
+# Current state — `palaeokit` (Track B, Cycle 3 `v1.2.0` Stage B1 Active)
 
-Updated: 12 December 2026, Australia/Hobart. **Cycle 2 (`palaeokit v1.1.0` — Core Analytical Parity) is shipped, released on GitHub, archived on Zenodo, and deduplicate-archived locally: PR #2 merged history-preserving at `2bda013`, tagged `v1.1.0` at `57c1404` (`8/8` cross-OS CI Run `48964575851` `success`), published as [GitHub Release `v1.1.0`](https://github.com/BWBrook/palaeokit/releases/tag/v1.1.0) with wheel (`392 KB`) and sdist (`409 KB`), deposited as Zenodo Version DOI [`10.5281/zenodo.25121136`](https://doi.org/10.5281/zenodo.25121136) (Concept DOI [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731)), and all 6 Cycle 2 temporary pilot clones (`2.14 GiB`) packed into one `3.0 MB` lossless zip (`git fsck` clean) with `work/cycle2/` pruned from `195 MB → 632 KB`. Ready for Cycle 3 (`v1.2.0` — Specialist Engines Parity) whenever lead scientist triggers it.**
+Updated: 12 December 2026, Australia/Hobart. **Cycle 3 (`palaeokit v1.2.0` — Specialist Engines Parity) Stage B1 is staged and ready to launch.** Three isolated, remote-free single-commit clones (`8ba2fb3`, `961` manifest files exported from `BWBrook/palaeokit@v1.1.0` [`57c1404`]) are built at `~/{codex,claude,gemini}/palaeokit-1.2` with read-only `resources/` (PAST 5.4 manual, legacy datasets incl. Case 6 `paradoxididae.nex`/`eutheria.nex` and Case 14 `alveolinid.dat`, vignettes) and byte-identical `INPUT.md` (`palaeokit-cycle3-input-2026-12-12`) + `output/ASSIGNMENT-B1.md`.
 
-- **Track:** B — Strictly additive minor-version extensions on locked `v1.0.0` foundation (2 of 6 cycles shipped; see [roadmap.md](roadmap.md))
-- **Active stage:** **Cycle 2 (`v1.1.0`) Complete → Standing by for Cycle 3 (`v1.2.0` Specialist Engines Parity)**
+- **Track:** B — Strictly additive minor-version extensions on locked `v1.0.0`–`v1.1.0` foundation (2 of 6 cycles shipped; see [roadmap.md](roadmap.md))
+- **Active stage:** **Cycle 3 (`v1.2.0` Specialist Engines Parity) — Stage B1 (Independent Extension Design & Conception)**
 - **Lead scientist:** Barry W. Brook
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientist sessions)
 - **Repository:** [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit) (public GitHub, MIT code / CC BY-SA 4.0 docs)
@@ -47,12 +47,19 @@ Full durable roadmap and Cycle 3–6 backlog are tracked in **[roadmap.md](roadm
 |---|---|---|---|
 | **1** | `v1.0.0` | **Released** (`ad2306b`, [`24880732`](https://doi.org/10.5281/zenodo.24880732)) | Core 90-op PAST-class spine, semantic containers, guardrails, provenance/replay |
 | **2** | **`v1.1.0`** | **Released** (`57c1404`, [`25121136`](https://doi.org/10.5281/zenodo.25121136)) | Core Analytical Parity (`156` ops across `9` domains) + lightweight `Tree`/Newick/PCMs + close 35 uncovered `v1.0.0` variant tuples |
-| **3** | **`v1.2.0`** | **Next — Specialist Engines Parity** | Cladistics/Parsimony (PAST Case 6) + stratigraphic congruence; Multi-section biostratigraphy (Unitary Associations [Case 14], RASC/CASC, CONOP, Graphic Correlation, AEO); Advanced time-series/models (ARMA + intervention, transdimensional MCMC changepoints, WWZ, Walsh, point-event tests, CABFAC + REGRESS, GRADISTAT, spirals, Gaussian species packing, 2D sliding semilandmarks) |
+| **3** | **`v1.2.0`** | **Active — Stage B1 (Specialist Engines Parity)** | Cladistics/Parsimony (PAST Case 6) + stratigraphic congruence; Multi-section biostratigraphy (Unitary Associations [Case 14], RASC/CASC, CONOP, Graphic Correlation, AEO, Sequence Slotting); Advanced time-series/models (ARMA + intervention, transdimensional MCMC changepoints, WWZ, Walsh, point-event tests, sinusoidal regression, autoassociation, Mantel correlogram, CABFAC + REGRESS, FA, 2B-PLS, secondary outlines + 2D sliding semilandmarks, GRADISTAT, spirals, Gaussian species packing) |
 | **4** | `v1.3.0` | Planned — UX & Visualization | Dedicated UX revision + H&H Ch. 3 visualization expansions (violin, Q–Q/PPCC, ternary + 2D KDE, ordination hulls/ellipses/MST overlays, relay & lithology panels) |
 | **5** | `v1.4.0` | Planned — Beyond PAST | Radiocarbon calibration (`IntCal20`/`SHCal20`/`Marine20` + $\Delta R$ + HPD), Bayesian & MC age–depth models + ensemble propagation, $h$-block CV & random-TF tests, restricted/serial/cyclic permutations beyond `strata`, iNEXT/$4H$ extrapolation, live/cached PBDB & Neotoma v2 API clients |
 | **6** | `v1.5.0` | Planned — ML, Manifolds, Geostats & PyPI | KNN, Naïve Bayes, CART, Random Forest; ISOMAP, Spectral embedding, UMAP, DBSCAN; Variograms, IDW/RBF/Ordinary Kriging, 2D KDE, point alignments; **PyPI publication** |
 
 *(Permanently out of scope: micro-CT/mesh/FEA/CFD [H&H Ch. 8], deep NNs/CNNs [§6.20], MrBayes/BEAST [§14.8], GUI chrome, geodesy, Laskar ephemeris.)*
+
+## Active Round — Track B Cycle 3 (`v1.2.0` Specialist Engines Parity)
+
+| Stage | Lead / Model | Status | Record |
+|---|---|---|---|
+| **Pre-B1 Staging** | Adviser (`Gemini 4 Neon`) | Complete — curated baseline `8ba2fb3` (`961` files from `v1.1.0@57c1404`), 3 remote-free clones (`~/{codex,claude,gemini}/palaeokit-1.2`), byte-identical `INPUT.md` & `ASSIGNMENT-B1.md` | `work/cycle3/INPUT.md` · `work/cycle3/ASSIGNMENT-B1.md` |
+| **B1 Conception** | Codex (`gpt-6.2-astra`) / Claude (`Fable 5.2`) / Gemini (`gemini-4-carbon-high`) | **Staged — awaiting independent conception briefs (`output/B1-conception.md`)** | `~/{codex,claude,gemini}/palaeokit-1.2/output/B1-conception.md` |
 
 ## Archive — Track B Cycle 2 Round History (`v1.1.0`)
 
