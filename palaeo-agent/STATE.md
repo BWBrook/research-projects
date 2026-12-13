@@ -1,16 +1,16 @@
 <!-- project-meta
 track: Track B (Project rebase)
 repo: BWBrook/palaeokit
-status: Cycle 3 (palaeokit v1.2.0 Specialist Engines Parity) Stage B3 staged (all 3 B2 candidates independently verified 100% green R-free: codex@8fcab23 199 ops / 501 KB wheel, claude@83f540b 200 ops / 527 KB wheel, gemini@9b4762c 198 ops / 530 KB wheel; read-only b3-packet staged for fresh-session cross-critique)
+status: Cycle 3 (palaeokit v1.2.0 Specialist Engines Parity) Stage B4 staged (unanimous 3-0 B3 selection of codex@8fcab23 backbone; 5 live-reproduced blockers B1-B5 + 6 surgical harvests H1-H6 staged for Codex gpt-6.3-astra at ~/codex/palaeokit-1.2-integration)
 updated: 2026-12-13
 -->
 
-# Current state — `palaeokit` (Track B, Cycle 3 `v1.2.0` Stage B3 Active)
+# Current state — `palaeokit` (Track B, Cycle 3 `v1.2.0` Stage B4 Active)
 
-Updated: 13 December 2026, Australia/Hobart. **Cycle 3 (`palaeokit v1.2.0` — Specialist Engines Parity) Stage B3 fresh-session cross-critique is staged and ready to launch.** All three independent Stage B2 implementations (`codex@8fcab23`, `claude@83f540b`, `gemini@9b4762c`) cleared **100% of independent adviser R-free verification gates** on clean `git archive HEAD` exports (`0` experimental, `0` uncovered valid tuples, `14/14` PAST 2001 recipes, `8/8` `v1.0.0`+`v1.1.0` replays, `1,059/1,059` captures, `< 625 KB` wheel, `< 300 ms` cold import, `< 120 s` offline suite, `< 500 MiB` tree RSS, `0` GPL mentions, `0` leaks). A read-only `output/b3-packet/` (`VERIFIED-METRICS.md`, `CHARTER.md`, and all three frozen exports + B2 reports) and byte-identical `output/ASSIGNMENT-B3.md` are staged across all three workspaces for fresh-thread cross-critique.
+Updated: 13 December 2026, Australia/Hobart. **Cycle 3 (`palaeokit v1.2.0` — Specialist Engines Parity) Stage B4 hardening & integration is staged for Codex (`gpt-6.3-astra`).** All three fresh-session B3 reviewers unanimously (`3–0`) selected `codex@8fcab23` as backbone while catching 5 distinct live-reproduced blockers (`B1` `Characters` $2^{53}$ weight float64 precision loss, `B2` `changepoints` raw-unit default collapse under `+1000` shift, `B3` `slide_semilandmarks` curved-reference convergence & multi-slider `Morpho` oracle, `B4` strict `shared-definition` / `geomorph::two.b.pls` / informative `character_bootstrap` oracle cleanup, `B5` `conop`/`wwz` `find()` discovery misses) plus 6 surgical harvests (`H1–H6`: `strap 1.6-1` + `SCI` probe, `mantel_correlogram` Mantel $r$ + `vegan::mantel.correlog`, opt-in `read_tps(include_curves=False)` & strict `disparity(Characters)`, `arma` root-cancellation diagnostic + rename `intervention` → `arma_intervention`, Claude adversarial edge tests, Lutz ledger). An isolated remote-free integration clone is staged at `~/codex/palaeokit-1.2-integration` (`HEAD=8fcab23`, read-only `resources/` & `output/b4-harvest/`).
 
 - **Track:** B — Strictly additive minor-version extensions on locked `v1.0.0`–`v1.1.0` foundation (2 of 6 cycles shipped; see [roadmap.md](roadmap.md))
-- **Active stage:** **Cycle 3 (`v1.2.0` Specialist Engines Parity) — Stage B3 (Fresh-Session Independent Cross-Critique)**
+- **Active stage:** **Cycle 3 (`v1.2.0` Specialist Engines Parity) — Stage B4 (Single-Builder Hardening & Integration)**
 - **Lead scientist:** Barry W. Brook
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientist sessions)
 - **Repository:** [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit) (public GitHub, MIT code / CC BY-SA 4.0 docs)
@@ -47,7 +47,7 @@ Full durable roadmap and Cycle 3–6 backlog are tracked in **[roadmap.md](roadm
 |---|---|---|---|
 | **1** | `v1.0.0` | **Released** (`ad2306b`, [`24880732`](https://doi.org/10.5281/zenodo.24880732)) | Core 90-op PAST-class spine, semantic containers, guardrails, provenance/replay |
 | **2** | **`v1.1.0`** | **Released** (`57c1404`, [`25121136`](https://doi.org/10.5281/zenodo.25121136)) | Core Analytical Parity (`156` ops across `9` domains) + lightweight `Tree`/Newick/PCMs + close 35 uncovered `v1.0.0` variant tuples |
-| **3** | **`v1.2.0`** | **Active — Stage B3 (Specialist Engines Parity)** | Cladistics/Parsimony (PAST Case 6) + stratigraphic congruence; Multi-section biostratigraphy (Unitary Associations [Case 14], RASC/CASC, CONOP, Graphic Correlation, AEO, Sequence Slotting); Advanced time-series/models (ARMA + intervention, transdimensional MCMC changepoints, WWZ, Walsh, point-event tests, sinusoidal regression, autoassociation, Mantel correlogram, CABFAC + REGRESS, FA, 2B-PLS, secondary outlines + 2D sliding semilandmarks, GRADISTAT, spirals, Gaussian species packing) |
+| **3** | **`v1.2.0`** | **Active — Stage B4 (Specialist Engines Parity)** | Cladistics/Parsimony (PAST Case 6) + stratigraphic congruence; Multi-section biostratigraphy (Unitary Associations [Case 14], RASC/CASC, CONOP, Graphic Correlation, AEO, Sequence Slotting); Advanced time-series/models (ARMA + intervention, transdimensional MCMC changepoints, WWZ, Walsh, point-event tests, sinusoidal regression, autoassociation, Mantel correlogram, CABFAC + REGRESS, FA, 2B-PLS, secondary outlines + 2D sliding semilandmarks, GRADISTAT, spirals, Gaussian species packing) |
 | **4** | `v1.3.0` | Planned — UX & Visualization | Dedicated UX revision + H&H Ch. 3 visualization expansions (violin, Q–Q/PPCC, ternary + 2D KDE, ordination hulls/ellipses/MST overlays, relay & lithology panels) |
 | **5** | `v1.4.0` | Planned — Beyond PAST | Radiocarbon calibration (`IntCal20`/`SHCal20`/`Marine20` + $\Delta R$ + HPD), Bayesian & MC age–depth models + ensemble propagation, $h$-block CV & random-TF tests, restricted/serial/cyclic permutations beyond `strata`, iNEXT/$4H$ extrapolation, live/cached PBDB & Neotoma v2 API clients |
 | **6** | `v1.5.0` | Planned — ML, Manifolds, Geostats & PyPI | KNN, Naïve Bayes, CART, Random Forest; ISOMAP, Spectral embedding, UMAP, DBSCAN; Variograms, IDW/RBF/Ordinary Kriging, 2D KDE, point alignments; **PyPI publication** |
@@ -61,7 +61,8 @@ Full durable roadmap and Cycle 3–6 backlog are tracked in **[roadmap.md](roadm
 | **Pre-B1 Staging** | Adviser (`Gemini 4 Neon`) | Complete — curated baseline `8ba2fb3` (`961` files from `v1.1.0@57c1404`), 3 remote-free clones (`~/{codex,claude,gemini}/palaeokit-1.2`), byte-identical `INPUT.md` & `ASSIGNMENT-B1.md` | `work/cycle3/INPUT.md` · `work/cycle3/ASSIGNMENT-B1.md` |
 | **B1 Conception** | Codex (`gpt-6.3-astra`) / Claude (`Fable 5.2`) / Gemini (`gemini-4-carbon-high`) | Complete — 3 independent briefs frozen (`0` dirty files); unanimous `3–0` zero §3.G creep & standalone immutable `Characters`/`Sections`; Charter locked (`palaeokit-1.2-charter-2026-12-13`) + 4 genuine `v1.1.0` replay bundles minted | `work/cycle3/frozen-B1/` · `charter-cycle3.md` |
 | **B2 Execution** | Codex (`8fcab23`) / Claude (`83f540b`) / Gemini (`9b4762c`) | Complete — all 3 independently verified 100% green R-free on clean `git archive HEAD` exports (`14/14` PAST recipes, `8/8` two-generation replays, `< 625 KB` wheel, `< 500 MiB` RSS) | `work/cycle3/VERIFIED-METRICS.md` |
-| **B3 Cross-Critique** | Codex (`gpt-6.3-astra`) / Claude (`Fable 5.2`) / Gemini (`gemini-4-carbon-high`) | **Staged — awaiting fresh-session read-only `output/B3-critique.md`** | `work/cycle3/ASSIGNMENT-B3.md` · `work/cycle3/b3-packet/` |
+| **B3 Cross-Critique** | Codex (`gpt-6.3-astra`) / Claude (`Fable 5.2`) / Gemini (`gemini-4-carbon-high`) | Complete — unanimous `3–0` `codex@8fcab23` backbone; 5 blockers (`B1–B5`) & 5 discrepancies live-reproduced and reconciled | `work/cycle3/frozen-B3/` |
+| **B4 Hardening** | Codex (`gpt-6.3-astra`) | **Staged — awaiting hardened commit & `output/B4-report.md` in `~/codex/palaeokit-1.2-integration`** | `work/cycle3/ASSIGNMENT-B4.md` |
 
 ## Archive — Track B Cycle 2 Round History (`v1.1.0`)
 
