@@ -12,7 +12,7 @@ Keeping project logs here rather than inside `research-advisor` leaves the frame
 | Project | Track | Upstream repo | Updated | Status |
 |---|---|---|---|---|
 | [`lantern/`](lantern/STATE.md) | Track D (D-Rebase pilot) | [`BWBrook/lantern`](https://github.com/BWBrook/lantern) | 2026-11-27 | Stage D2 complete and independently verified across all three frozen builds; ready for Founder hands-on playtest… |
-| [`openpva/`](openpva/STATE.md) | Track B (v2.0–v2.4 cycles) | [`BWBrook/OpenPVA`](https://github.com/BWBrook/OpenPVA) | 2026-12-04 | Released — v2.4.0 on GitHub, Pages & Zenodo (24822173); v2.5 Maugean skate next; CRAN 2.1.1 in review |
+| [`openpva/`](openpva/STATE.md) | Track B (v2.0–v2.4 cycles) | [`BWBrook/OpenPVA`](https://github.com/BWBrook/OpenPVA) | 2026-12-17 | Released — v2.4.1 on GitHub, Pages & Zenodo (25310813); v2.5 Maugean skate active; CRAN 2.1.1 in review |
 | [`palaeo-agent/`](palaeo-agent/STATE.md) | Track B (Project rebase) | [`BWBrook/palaeokit`](https://github.com/BWBrook/palaeokit) | 2026-12-14 | Cycle 3 (palaeokit v1.2.0 Specialist Engines Parity) SHIPPED & ARCHIVED… |
 | [`rc-dates/`](rc-dates/STATE.md) | Track A (Manuscript rescue) | [`BWBrook/rc-dates`](https://github.com/BWBrook/rc-dates) | 2026-12-08 | Active — A3 — Fresh Gemini 4 Neon primary writer + independent `sci-edit` pass; open in `scrivmark` for Barry's review |
 <!-- PROJECTS-TABLE:END -->

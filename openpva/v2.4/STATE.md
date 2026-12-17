@@ -1,6 +1,25 @@
-# Current state — OpenPVA `v2.4.0` (Ergonomic Authoring Front-End & Cookbook, Track B — COMPLETE)
+# Current state — OpenPVA `v2.4.1` (Ergonomic Authoring Front-End, Cookbook & Sub-Annual Reporting Patch — COMPLETE)
 
-Updated: 4 December 2026, Australia/Hobart. **OpenPVA `v2.4.0` is complete, verified 5/5 green on live GitHub Actions CI (`R 4.1.0`, `R release`, `R devel`, macOS, Windows), merged via PR #7 onto `BWBrook/OpenPVA` `main` (`18a19de` / `4ae7f58`), deployed live to GitHub Pages (`https://bwbrook.github.io/OpenPVA/`), tagged `v2.4.0`, released on GitHub, and archived on Zenodo (`10.5281/zenodo.24822173`). All 5 temporary pilot workspaces have been archived into one verified `7.4 MB` zip and deleted. CRAN upload remains intentionally held until `OpenPVA 2.1.1` (`pkg_id=364669`) completes human review.**
+Updated: 17 December 2026, Australia/Hobart. **OpenPVA `v2.4.1` (patch release built in-house from Maugean skate PVA feedback `BWBrook/maugean-skate-pva@244d14b` and independently challenge-audited by `gpt-6.3-astra`) is complete, verified 5/5 green on live GitHub Actions CI (`Run 49941219636`), merged via PR #8 (`7ca544b` → `b10cd60` / `f636102`), deployed live to GitHub Pages (`https://bwbrook.github.io/OpenPVA/`), tagged `v2.4.1`, released on GitHub, and archived on Zenodo (`10.5281/zenodo.25310813`). CRAN upload remains intentionally held until `OpenPVA 2.1.1` (`pkg_id=364669`) completes human review.**
+
+## `v2.4.1` patch release artefacts (17 Dec 2026)
+
+- **Scope:** Resolved `V25-07` (sub-annual `dt` elapsed-time columns in `summarise_trajectory()` / `summarise_pva()`, `plot.pva_run(time_axis = )`, plus `run_pva_ensemble()` design/summary column disambiguation), `V25-05` (`role` override on `assign_process()` / `step_assign()`, two-line width-aware node wrapping, `.format_dt()` `t + 1/12` loop label, and 2D pill-label deconfliction in `plot.pva_lifecycle()`), `V25-08` (structured-population density calibration docs & delayed/iteroparous/sub-annual tests for `beverton_holt_multiplier()` and `ricker_multiplier()`), and `V25-06` (runtime-varying movement matrix docs & accounted two-patch test). Deferred `V25-01`, `V25-02`, and `V25-04` to `v2.5.0`; closed `V25-03` (safeguard retained).
+- **Independent challenge audit:** Read-only **`gpt-6.3-astra`** (`xhigh`, `codex-delegate`) caught three concrete defects before merge—(1) duplicate `dt` column collision in `run_pva_ensemble()`, (2) over-broad sub-annual/iteroparous density-calibration wording in `?density_multipliers`, and (3) identical `P0`/`P1` matrices in the `V25-06` test—plus two Rd wording refinements. All fixed and regression-tested prior to PR #8.
+- **Pull request:** `BWBrook/OpenPVA#8` (`7ca544b` → merge commit `b10cd60`, `23` files, `+868 / -94`, `82` exports unchanged, `3,928` passing assertions, `0E / 0W / 1N` local `--as-cran`)
+- **Live CI (`Run 49941219636`, HEAD `7ca544b`):** **5/5 green** (`ubuntu-24.04` R release, R devel, R 4.1.0, `macos-latest`, `windows-latest`)
+- **Live documentation site:** https://bwbrook.github.io/OpenPVA/ (`HTTP/2 200`, `v2.4.1`, `Run 49942262408` / `49942444385`)
+- **Release tag & `CITATION.cff` commit:** `v2.4.1` @ `f63610275738d64e7d08b33d2f4a19344a471c97`
+- **GitHub Release:** https://github.com/BWBrook/OpenPVA/releases/tag/v2.4.1 (`OpenPVA_2.4.1.tar.gz`, `813,481 B`, SHA-256 `1bb0766f91501c5109d8fd90c844b9f303b215686dd5c02a01413090ad5205a8`)
+- **Zenodo archive (published):** https://zenodo.org/record/25310813
+  - Version DOI: `10.5281/zenodo.25310813` (`OpenPVA-v2.4.1.zip` `583,510 B`, MD5 `906905371f7b6b21bac21b2ed4c4bc4a`; `OpenPVA_2.4.1.tar.gz` `813,481 B`, MD5 `82de4a4035fa4fcccd01f90890887cc1`)
+  - Concept DOI (all versions): `10.5281/zenodo.24521838`
+
+---
+
+## `v2.4.0` baseline release (4 Dec 2026)
+
+OpenPVA `v2.4.0` was verified 5/5 green on live GitHub Actions CI (`R 4.1.0`, `R release`, `R devel`, macOS, Windows), merged via PR #7 onto `BWBrook/OpenPVA` `main` (`18a19de` / `4ae7f58`), deployed live to GitHub Pages, tagged `v2.4.0`, released on GitHub, and archived on Zenodo (`10.5281/zenodo.24822173`). All 5 temporary pilot workspaces were archived into one verified `7.4 MB` zip and deleted.
 
 - **Track:** B — Project rebase & milestone completion (Cycle 4)
 - **Adviser:** Gemini 4 Neon (separate from the three independent scientists)
